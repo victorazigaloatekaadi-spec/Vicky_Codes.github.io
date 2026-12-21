@@ -1,388 +1,817 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vicky_Codes | Interactive Dev Hub</title>
-    <style>
-        body {
-            background-color: #0d1117;
-            color: #c9d1d9;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        nav {
-            background-color: #161b22;
-            padding: 15px;
-            text-align: center;
-            border-bottom: 1px solid #30363d;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        nav a {
-            color: #58a6ff;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(#1f293d, #0d1117);
-        }
-        h1 { color: #ffffff; margin: 0; font-size: 2.5rem; }
-        .container {
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 0 20px 60px;
-        }
-        .card {
-            background-color: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-        h2 { color: #ffffff; margin-top: 0; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
-        .profile-flex {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .profile-img {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            background-color: #30363d;
-            border: 3px solid #58a6ff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #8b949e;
-            font-weight: bold;
-            overflow: hidden;
-        }
-        .profile-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #8b949e; }
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            background-color: #0d1117;
-            border: 1px solid #30363d;
-            border-radius: 4px;
-            color: white;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-        button, .btn {
-            background-color: #21262d;
-            color: #58a6ff;
-            border: 1px solid #30363d;
-            padding: 12px 20px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1rem;
-        }
-        button:hover, .btn:hover {
-            background-color: #58a6ff;
-            color: #ffffff;
-        }
-        .tab-menu {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .tab-btn {
-            background: none;
-            border: none;
-            color: #8b949e;
-            cursor: pointer;
-            padding: 5px 10px;
-            font-size: 1rem;
-            border-bottom: 2px solid transparent;
-        }
-        .tab-btn.active {
-            color: #58a6ff;
-            border-bottom-color: #58a6ff;
-            font-weight: bold;
-        }
-        .auth-form { display: none; }
-        .auth-form.active { display: block; }
-        #dashboardView { display: none; }
-        .alert {
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            display: none;
-            font-weight: bold;
-            text-align: center;
-        }
-        .success { background-color: rgba(46, 164, 79, 0.2); color: #56d364; border: 1px solid #2ea44f; }
-        .error { background-color: rgba(248, 81, 73, 0.2); color: #ff7b72; border: 1px solid #f85149; }
-        .score-box { font-size: 2rem; color: #f1e05a; text-align: center; font-family: monospace; margin: 15px 0; }
-        .game-link { display: inline-block; text-align: center; margin-top: 10px; text-decoration: none; }
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #25d366;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-            text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .whatsapp-btn:hover { background-color: #1ebd58; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicky_Codes | Interactive Dev Hub</title>
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --bg-panel: #0c1322;
+      --bg-card: #111b30;
+      --cyan: #00f0ff;
+      --green: #00ff88;
+      --purple: #9d4edd;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(0, 240, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 9, 19, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+
+    .brand span { color: var(--green); }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.2rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--cyan); }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 5%;
+    }
+
+    section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--green);
+      margin-bottom: 1.2rem;
+      border-bottom: 1px dashed rgba(0, 255, 136, 0.3);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      background: linear-gradient(145deg, #0d1526, #070c18);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 255, 136, 0.12);
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 0.25rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Profile Section */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      border: 2px solid var(--cyan);
+      overflow: hidden;
+      background: #0f1c33;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .token-list p { margin-bottom: 0.55rem; }
+    .token-label { color: var(--cyan); font-weight: bold; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--cyan);
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* Launcher Banner / Photo Advert Slot */
+    .advert-banner {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      border: 2px dashed var(--green);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #091224, #0e1d36);
+      margin-bottom: 1.8rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .advert-banner img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .advert-placeholder {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .advert-placeholder strong {
+      display: block;
+      color: var(--green);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .advert-placeholder code {
+      background: #060913;
+      color: var(--cyan);
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .card.featured {
+      border: 1px solid var(--green);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.12);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: rgba(0, 255, 136, 0.15);
+      color: var(--green);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      width: fit-content;
+    }
+
+    .pill.purple {
+      background: rgba(157, 78, 221, 0.18);
+      color: #d8b4fe;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Fillable Specs & Changelog Box */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed rgba(0, 240, 255, 0.2);
+    }
+
+    .spec-item {
+      background: #080e1c;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 6px;
+      padding: 0.9rem;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: var(--cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+    }
+
+    .btn-green {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .btn-green:hover {
+      background: var(--green);
+      color: var(--bg-dark);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.45);
+    }
+
+    .btn-danger {
+      color: #ff5555;
+      border-color: #ff5555;
+    }
+
+    .btn-danger:hover {
+      background: #ff5555;
+      color: #fff;
+    }
+
+    /* Interactive Mini-Game */
+    .arcade-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .arcade-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 1rem;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .grid-arena {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      max-width: 320px;
+      margin: 0 auto 1rem auto;
+    }
+
+    .node-cell {
+      height: 60px;
+      background: #111b30;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    .node-cell.active-target {
+      background: var(--green);
+      color: #060913;
+      font-weight: bold;
+      box-shadow: 0 0 15px var(--green);
+    }
+
+    /* Portal & Forms */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.6rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .tab-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .hidden { display: none !important; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      background: #060913;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .xp-display {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--green);
+      margin: 0.8rem 0;
+    }
+
+    .log-box {
+      background: #04070e;
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 1.2rem;
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      color: #a7f3d0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 650px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .avatar-box { margin: 0 auto; }
+      .tags { justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
+  <header>
+    <div class="brand">&gt;_ Vicky_<span>Codes</span></div>
     <nav>
-        <a href="#about">Profile</a>
-        <a href="#portal">User Portal</a>
-        <a href="#games">Games</a>
-        <a href="#contact">Messenger</a>
+      <a href="#profile">Profile</a>
+      <a href="#launcher">PC Launcher</a>
+      <a href="#arcade">Live Mini-Game</a>
+      <a href="#portal">User Portal</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
 
-    <header>
-        <h1>Vicky_Codes</h1>
-        <p style="color: #8b949e; margin-top: 10px;">Programmer & SS3 Student | Core Systems Interactive Hub</p>
-    </header>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">GRADUATED // FUO 100-LEVEL COMPUTER SCIENCE &amp; INFORMATICS</div>
+      <h1>Vicky_Codes</h1>
+      <p>Software Developer &amp; 100-Level Undergraduate at Federal University Otuoke | Desktop Applications, Game Systems &amp; Interactive Web Hub</p>
+    </section>
 
-    <div class="container">
-        
-        <!-- Profile Section -->
-        <div class="card" id="about">
-            <h2>Developer Profile</h2>
-            <div class="profile-flex">
-                <div class="profile-img">
-                    <img id="avatarImage" src="images/profile.jpg" alt="Vicky" onerror="this.style.display='none'; this.parentNode.innerText='VICTOR'">
-                </div>
-                <div class="profile-info">
-                    <p><strong>Identity Token:</strong> Victor (Vicky)</p>
-                    <p><strong>Classification:</strong> Senior Student (SS3) / Game Developer</p>
-                    <p><strong>Focus Matrix:</strong> 2D Logic Vectors, Web Modules</p>
-                </div>
-            </div>
-            <p>Welcome to the main deployment interface loop. This application features active front-end nodes responding directly inside the browser framework.</p>
+    <!-- Developer Profile -->
+    <section id="profile">
+      <h2>// Developer Profile</h2>
+      <div class="profile-grid">
+        <!-- ============================================================
+             FILLABLE SLOT 1: YOUR PROFILE PHOTO
+             Put your photo inside an "images" folder in your repo and
+             name it "profile.jpg" (or change the src path below).
+             ============================================================ -->
+        <div class="avatar-box">
+          <img
+            src="images/profile.jpg"
+            alt="Victor (Vicky)"
+            onerror="this.parentElement.innerHTML='<div style='height:100%;display:flex;align-items:center;justify-content:center;color:#00f0ff;font-weight:bold;text-align:center;padding:10px;'>VC_01<br><small style='font-size:0.7rem;color:#94a3b8;'>Add images/profile.jpg</small></div>'"
+          />
         </div>
 
-        
-        <div class="card" id="portal">
-            <h2>Interactive Identity Portal</h2>
-            <div id="portalAlert" class="alert"></div>
+        <div class="token-list">
+          <p><span class="token-label">Identity Token:</span> Victor (Vicky)</p>
+          <p><span class="token-label">Academic Status:</span> 100-Level Student — Computer Science &amp; Informatics (Federal University Otuoke)</p>
+          <p><span class="token-label">Focus Matrix:</span> PC Desktop Applications, Game Launcher Architecture, Interactive Web Systems</p>
+          <p style="color: var(--muted); margin-top: 0.8rem;">
+            Officially graduated high school and kicked off my Computer Science &amp; Informatics degree at Federal University Otuoke. Today marks the launch of my dedicated PC desktop application: <strong>VickyCodesLauncher</strong>.
+          </p>
+          <div class="tags">
+            <span class="tag">Computer Science &amp; Informatics</span>
+            <span class="tag">Federal University Otuoke</span>
+            <span class="tag">PC App Development</span>
+            <span class="tag">HTML / CSS / JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div id="authHeader">
-                <div class="tab-menu">
-                    <button type="button" class="tab-btn active" id="tabReg" onclick="toggleFormTabs('register')">Register Account</button>
-                    <button type="button" class="tab-btn" id="tabLog" onclick="toggleFormTabs('login')">Account Login</button>
-                </div>
+    <!-- VickyCodesLauncher & Photo Advert Section -->
+    <section id="launcher">
+      <h2>// VickyCodesLauncher &amp; Games Ecosystem</h2>
 
-                <!-- Registration Block -->
-                <div class="auth-form active" id="registerFormBlock">
-                    <div class="form-group">
-                        <label>Choose Handle Username</label>
-                        <input type="text" id="regUser" placeholder="e.g. VictorDeveloper">
-                    </div>
-                    <div class="form-group">
-                        <label>Developer Class Tag</label>
-                        <select id="regRole">
-                            <option value="Software Engineer">Software Engineer</option>
-                            <option value="Systems Logic Reviewer">Systems Logic Reviewer</option>
-                            <option value="Guest Observer">Guest Observer</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Set Access Password Pin</label>
-                        <input type="password" id="regPass" placeholder="••••••••">
-                    </div>
-                    <button type="button" onclick="processProfileRegistration()">Generate Profile Vector</button>
-                </div>
+      <!-- ============================================================
+           FILLABLE SLOT 2: VICKYCODESLAUNCHER PHOTO ADVERT BANNER
+           Save your launcher promo banner/screenshot on your PC as:
+           images/launcher-advert.png
+           Upload it to your GitHub repo inside the "images" folder,
+           and this banner will automatically display your advert!
+           ============================================================ -->
+      <div class="advert-banner">
+        <img
+          src="images/launcher-advert.png"
+          alt="VickyCodesLauncher PC Advert Banner"
+          onerror="this.style.display='none'; document.getElementById('advert-fallback').classList.remove('hidden');"
+        />
+        <div id="advert-fallback" class="advert-placeholder hidden">
+          <strong>[ LAUNCHER PHOTO ADVERT SLOT ]</strong>
+          Upload your launcher promotional banner or screenshot to your GitHub repository as
+          <code>images/launcher-advert.png</code> and it will appear right here!
+        </div>
+      </div>
 
-                <!-- Login Form Block -->
-                <div class="auth-form" id="loginFormBlock">
-                    <div class="form-group">
-                        <label>Account Handle Username</label>
-                        <input type="text" id="logUser" placeholder="Type username">
-                    </div>
-                    <div class="form-group">
-                        <label>Access Password Pin</label>
-                        <input type="password" id="logPass" placeholder="Type password">
-                    </div>
-                    <button type="button" onclick="processProfileLogin()">Verify Handshake Credentials</button>
-                </div>
-            </div>
-
-            <!-- Internal Dashboard View Screen -->
-            <div id="dashboardView">
-                <h3>Welcome Back, <span id="dashUserText" style="color: #58a6ff;">Operative</span></h3>
-                <p style="color: #8b949e; font-size: 0.9rem;">Status Code Parameters: Authorized. Active context cached.</p>
-                
-                <div style="background-color: #0d1117; padding: 15px; border-radius: 6px; margin: 20px 0; border: 1px solid #30363d;">
-                    <h4 style="margin: 0; color: #ffffff;">Interactive Sandbox Engine: Core Clicker</h4>
-                    <div class="score-box" id="xpCounterNode">0000 XP</div>
-                    <button type="button" class="btn" onclick="triggerCompilationXPIcrement()">Compile Core Loop Instruction Block (+10 XP)</button>
-                </div>
-                <button type="button" class="btn" style="color: #ff7b72; border-color: rgba(248,81,73,0.3); background: transparent;" onclick="executeProfileLogout()">Terminate Context Profile Session</button>
-            </div>
+      <div class="grid-2">
+        <!-- Main PC Launcher Card -->
+        <div class="card featured">
+          <div>
+            <span class="pill">NEW PC APPLICATION // v1.0</span>
+            <h3>VickyCodesLauncher (PC)</h3>
+            <p>
+              My brand-new desktop application built for Windows/PC. Install, manage, and launch all Vicky_Codes titles from one fast, centralized desktop hub.
+            </p>
+          </div>
+          <!-- ============================================================
+               FILLABLE SLOT 3: DIRECT LAUNCHER DOWNLOAD LINK
+               Keep the Releases URL below, or paste the direct .zip/.exe
+               download link once you publish your GitHub Release.
+               ============================================================ -->
+          <a href="https://github.com/Victorazigaloatekaadi-spec/Vicky_Codes.github.io/releases" target="_blank" rel="noopener" class="btn btn-green">
+            Download VickyCodesLauncher
+          </a>
         </div>
 
-        <!-- Games Section -->
-        <div class="card" id="games">
-            <h2>Game Deployments Framework</h2>
-            <p style="font-size: 0.9rem; color: #8b949e;">Select a subpath node below to launch structural directory files:</p>
-            
-            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
-        <!-- Games Section -->
-        <div class="card" id="games">
-            <h2>Game Deployments Framework</h2>
-            <p style="font-size: 0.9rem; color: #8b949e;">Select a subpath node below to launch structural directory files:</p>
-            
-            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
-                <h3 style="margin: 0 0 5px 0; color: white;">Car Race 3D</h3>
-                <p style="margin: 0 0 15px 0; font-size: 0.9rem; color: #8b949e;">Avoid oncoming obstacles down procedural acceleration tracks layout parameters.</p>
-                <a href="car-race-3d/" class="btn game-link">Launch Car Game Pipeline</a>
-            </div>
+        <!-- Games Hub Promo Card -->
+        <div class="card">
+          <div>
+            <span class="pill purple">GAME LIBRARY // DESKTOP EXCLUSIVE</span>
+            <h3>Explore Vicky_Codes Games</h3>
+            <p>
+              All standalone Vicky_Codes games—including 3D racers, retro platformers, and upcoming university-era builds—are now hosted inside the PC Launcher! Download the launcher to explore and play the full collection.
+            </p>
+          </div>
+          <a href="https://github.com/Victorazigaloatekaadi-spec/Vicky_Codes.github.io/releases" target="_blank" rel="noopener" class="btn">
+            Get Launcher to Play Games
+          </a>
+        </div>
+      </div>
 
-            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px;">
-                <h3 style="margin: 0 0 5px 0; color: white;">Retro Platformer 2D</h3>
-                <p style="margin: 0 0 15px 0; font-size: 0.9rem; color: #8b949e;">Precision platform jumping loop engine. Escape precision dynamic spikes maps.</p>
-                <a href="first-game/" class="btn game-link">Launch Platformer Pipeline</a>
-            </div>
+      <!-- ============================================================
+           FILLABLE SLOT 4: LAUNCHER SYSTEM SPECS & VERSION DETAILS
+           Edit the text inside the <div> tags below on your PC anytime
+           you release a new version of VickyCodesLauncher.
+           ============================================================ -->
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span>CURRENT VERSION</span>
+          <div>v1.0.0 (Initial PC Release)</div>
+        </div>
+        <div class="spec-item">
+          <span>SUPPORTED OS</span>
+          <div>Windows 10 / Windows 11 (64-bit)</div>
+        </div>
+        <div class="spec-item">
+          <span>FILE SIZE</span>
+          <div>[Fill in size, e.g., 45 MB .ZIP]</div>
+        </div>
+        <div class="spec-item">
+          <span>INCLUDED TITLES</span>
+          <div>Car Race 3D, Retro Platformer 2D + More</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built-in Live Browser Mini-Game -->
+    <section id="arcade">
+      <h2>// Live Browser Mini-Game: Cyber Node Reflex</h2>
+      <p style="color: var(--muted);">
+        Test your reflexes right here in the browser while your PC launcher downloads. Hit the glowing green node as many times as possible in 15 seconds!
+      </p>
+      <div class="arcade-box">
+        <div class="arcade-stats">
+          <span>SCORE: <span id="game-score">0</span></span>
+          <span>TIME: <span id="game-timer">15</span>s</span>
+          <span>BEST: <span id="game-best">0</span></span>
+        </div>
+        <div class="grid-arena" id="arena-grid"></div>
+        <button class="btn btn-green" id="start-game-btn" onclick="startReflexGame()">Start Live Mini-Game</button>
+      </div>
+    </section>
+
+    <!-- Interactive User Portal -->
+    <section id="portal">
+      <h2>// Operative Access Portal</h2>
+      <div id="auth-view">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-reg" onclick="switchTab('register')">Register Handle</button>
+          <button class="tab-btn" id="tab-log" onclick="switchTab('login')">Operative Login</button>
         </div>
 
-        <div class="card" id="contact">
-            <h2>Message Hub</h2>
-            <div id="contactAlertNode" class="alert success"></div>
-            <form id="contactFormSystem" onsubmit="broadcastMessagePacket(event)">
-                <div class="form-group">
-                    <label>Your Name Identity Token</label>
-                    <input type="text" id="contactNameInput" required placeholder="Type name signature">
-                </div>
-                <div class="form-group">
-                    <label>Message Content Payload Body</label>
-                    <textarea id="contactMessageInput" required style="resize: vertical; min-height: 80px;" placeholder="Write message lines here..."></textarea>
-                </div>
-                <button type="submit">Broadcast Message Packet</button>
-            </form>
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <input type="text" id="reg-user" placeholder="Choose Handle Username" required />
+          <select id="reg-role">
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="FUO Coursemate">FUO Coursemate</option>
+            <option value="Launcher Tester">Launcher Tester</option>
+            <option value="Guest Observer">Guest Observer</option>
+          </select>
+          <input type="password" id="reg-pin" placeholder="Set Access PIN" required />
+          <button type="submit" class="btn">Generate Profile Vector</button>
+        </form>
+
+        <form id="login-form" class="hidden" onsubmit="handleLogin(event)">
+          <input type="text" id="log-user" placeholder="Account Handle Username" required />
+          <input type="password" id="log-pin" placeholder="Access PIN" required />
+          <button type="submit" class="btn btn-green">Verify Credentials</button>
+        </form>
+        <p id="auth-msg" style="margin-top:0.8rem; color: var(--green);"></p>
+      </div>
+
+      <div id="dashboard-view" class="hidden">
+        <p><span class="token-label">Status:</span> Authorized // Welcome back, <strong id="active-name"></strong> (<span id="active-role"></span>)</p>
+        <div class="xp-display" id="xp-display">0000 XP</div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="addXP()">Compile Core Instruction (+10 XP)</button>
+          <button class="btn btn-danger" onclick="logoutUser()">Terminate Session</button>
         </div>
+      </div>
+    </section>
 
-    <a href="https://wa.me/2348021272588?text=Hey Vicky_Codes, I will like to join you." id="globalWaAnchor" class="whatsapp-btn" target="_blank">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display:inline-block; vertical-align:middle;">
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.93a7.897 7.897 0 0 0-2.33-5.618zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c1.1-4.2 4.566-7.46 8.854-7.46 3.378 0 6.55 1.32 6.556 6.56.004 4.367-3.56 7.93-7.938 7.93z"/>
-        </svg>
-        Chat on WhatsApp
-    </a>
+    <!-- Direct Contact & WhatsApp -->
+    <section id="contact">
+      <h2>// Direct Message &amp; WhatsApp Uplink</h2>
+      <form onsubmit="broadcastPacket(event)">
+        <input type="text" id="msg-name" placeholder="Your Name / Handle" required />
+        <textarea id="msg-text" rows="3" placeholder="Write a message or feedback on VickyCodesLauncher..." required></textarea>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button type="submit" class="btn">Log Message Packet</button>
+          <a href="https://wa.me/2348021272588?text=Hello%20Vicky!%20I%20checked%20out%20your%20updated%20website%20and%20VickyCodesLauncher." target="_blank" rel="noopener" class="btn btn-green">
+            Chat on WhatsApp (+234 802 127 2588)
+          </a>
+        </div>
+      </form>
+      <div class="log-box" id="packet-log">
+        <div>[SYSTEM] Uplink ready. Click "Chat on WhatsApp" to message Victor directly.</div>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        let currentXP = 0;
-        let storedUser = "";
-        let storedPass = "";
-        let storedRole = "";
+  <footer>
+    &copy; 2026 Vicky_Codes | Federal University Otuoke — Computer Science &amp; Informatics
+  </footer>
 
-        function toggleFormTabs(targetTab) {
-            const btnReg = document.getElementById("tabReg");
-            const btnLog = document.getElementById("tabLog");
-            const blockReg = document.getElementById("registerFormBlock");
-            const blockLog = document.getElementById("loginFormBlock");
+  <script>
+    // --- 1. Live Reflex Mini-Game ---
+    const arena = document.getElementById('arena-grid');
+    let score = 0;
+    let timeLeft = 15;
+    let gameActive = false;
+    let gameInterval = null;
+    let activeCell = -1;
+    let bestScore = Number(localStorage.getItem('vc_best_score') || 0);
+    document.getElementById('game-best').textContent = bestScore;
 
-            if(targetTab === 'register') {
-                btnReg.classList.add("active");
-                btnLog.classList.remove("active");
-                blockReg.classList.add("active");
-                blockLog.classList.remove("active");
-            } else {
-                btnLog.classList.add("active");
-                btnReg.classList.remove("active");
-                blockLog.classList.add("active");
-                blockReg.classList.remove("active");
-            }
+    for (let i = 0; i < 12; i++) {
+      const cell = document.createElement('button');
+      cell.className = 'node-cell';
+      cell.textContent = '::';
+      cell.onclick = () => hitCell(i);
+      arena.appendChild(cell);
+    }
+
+    function pickRandomCell() {
+      const cells = document.querySelectorAll('.node-cell');
+      cells.forEach(c => {
+        c.classList.remove('active-target');
+        c.textContent = '::';
+      });
+      activeCell = Math.floor(Math.random() * cells.length);
+      cells[activeCell].classList.add('active-target');
+      cells[activeCell].textContent = 'GO';
+    }
+
+    function startReflexGame() {
+      if (gameActive) return;
+      score = 0;
+      timeLeft = 15;
+      gameActive = true;
+      document.getElementById('game-score').textContent = score;
+      document.getElementById('game-timer').textContent = timeLeft;
+      document.getElementById('start-game-btn').textContent = 'Running...';
+      pickRandomCell();
+
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('game-timer').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(gameInterval);
+          gameActive = false;
+          document.querySelectorAll('.node-cell').forEach(c => {
+            c.classList.remove('active-target');
+            c.textContent = '::';
+          });
+          document.getElementById('start-game-btn').textContent = 'Play Again';
+          if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem('vc_best_score', bestScore);
+            document.getElementById('game-best').textContent = bestScore;
+          }
         }
+      }, 1000);
+    }
 
-        function dispatchAlertMessage(textString, styleType) {
-            const alertBox = document.getElementById("portalAlert");
-            alertBox.className = "alert " + styleType;
-            alertBox.textContent = textString;
-            alertBox.style.display = "block";
-        }
+    function hitCell(index) {
+      if (!gameActive || index !== activeCell) return;
+      score++;
+      document.getElementById('game-score').textContent = score;
+      pickRandomCell();
+    }
 
-        function processProfileRegistration() {
-            const userVal = document.getElementById("regUser").value.trim();
-            const roleVal = document.getElementById("regRole").value;
-            const passVal = document.getElementById("regPass").value.trim();
+    // --- 2. User Portal Logic ---
+    function switchTab(mode) {
+      document.getElementById('register-form').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('login-form').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('tab-reg').classList.toggle('active', mode === 'register');
+      document.getElementById('tab-log').classList.toggle('active', mode === 'login');
+      document.getElementById('auth-msg').textContent = '';
+    }
 
-            if(userVal === "" || passVal === "") {
-                dispatchAlertMessage("Registration Block Error: Target fields cannot be blank.", "error");
-                return;
-            }
+    function handleRegister(e) {
+      e.preventDefault();
+      const user = document.getElementById('reg-user').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const pin = document.getElementById('reg-pin').value.trim();
+      localStorage.setItem('vc_profile', JSON.stringify({ user, role, pin, xp: 0 }));
+      document.getElementById('auth-msg').textContent = 'Profile vector saved! Switch to Login.';
+      switchTab('login');
+    }
 
-            storedUser = userVal;
-            storedPass = passVal;
-            storedRole = roleVal;
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('log-user').value.trim();
+      const pin = document.getElementById('log-pin').value.trim();
+      const saved = JSON.parse(localStorage.getItem('vc_profile') || 'null');
+      if (saved && saved.user === user && saved.pin === pin) {
+        localStorage.setItem('vc_session', 'active');
+        renderPortal();
+      } else {
+        document.getElementById('auth-msg').textContent = 'Access Denied: Invalid Handle or PIN.';
+      }
+    }
 
-            dispatchAlertMessage("Profile registered! Go to the 'Account Login' tab to verify and enter your dashboard.", "success");
-            toggleFormTabs('login');
-        }
+    function renderPortal() {
+      const saved = JSON.parse(localStorage.getItem('vc_profile') || 'null');
+      if (saved && localStorage.getItem('vc_session') === 'active') {
+        document.getElementById('auth-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('active-name').textContent = saved.user;
+        document.getElementById('active-role').textContent = saved.role;
+        document.getElementById('xp-display').textContent = String(saved.xp).padStart(4, '0') + ' XP';
+      }
+    }
 
-        function processProfileLogin() {
-            const logUserVal = document.getElementById("logUser").value.trim();
-            const logPassVal = document.getElementById("logPass").value.trim();
+    function addXP() {
+      const saved = JSON.parse(localStorage.getItem('vc_profile') || 'null');
+      if (!saved) return;
+      saved.xp += 10;
+      localStorage.setItem('vc_profile', JSON.stringify(saved));
+      document.getElementById('xp-display').textContent = String(saved.xp).padStart(4, '0') + ' XP';
+    }
 
-            if(storedUser === "" || logUserVal !== storedUser || logPassVal !== storedPass) {
-                dispatchAlertMessage("Authentication Failure: Username or password incorrect.", "error");
-                return;
-            }
+    function logoutUser() {
+      localStorage.removeItem('vc_session');
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+    }
 
-            document.getElementById("authHeader").style.display = "none";
-            document.getElementById("dashboardView").style.display = "block";
-            document.getElementById("dashUserText").textContent = storedUser + " [" + storedRole + "]";
-            
-            currentXP = 0;
-            document.getElementById("xpCounterNode").textContent = String(currentXP).padStart(4, '0') + " XP";
-            dispatchAlertMessage("Handshake completed! Session opened successfully.", "success");
-        }
+    // --- 3. Local Message Packet Log ---
+    function broadcastPacket(e) {
+      e.preventDefault();
+      const name = document.getElementById('msg-name').value.trim();
+      const text = document.getElementById('msg-text').value.trim();
+      const log = document.getElementById('packet-log');
+      const line = document.createElement('div');
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${name}: ${text}`;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+      document.getElementById('msg-text').value = '';
+    }
 
-        function triggerCompilationXPIcrement() {
-            currentXP += 10;
-            document.getElementById("xpCounterNode").textContent = String(currentXP).padStart(4, '0') + " XP";
-        }
-
-        function executeProfileLogout() {
-            document.getElementById("dashboardView").style.display = "none";
-            document.getElementById("authHeader").style.display = "block";
-            dispatchAlertMessage("Logged out securely.", "success");
-            
-            document.getElementById("logUser").value = "";
-            document.getElementById("logPass").value = "";
-        }
-
-        function broadcastMessagePacket(event) {
-            event.preventDefault();
-            const senderName = document.getElementById("contactNameInput").value.trim();
-            const messageOutputAlert = document.getElementById("contactAlertNode");
-
-            messageOutputAlert.textContent = "Data packet broadcast securely routed under identity token: [" + senderName + "].";
-            messageOutputAlert.style.display = "block";
-
-            document.getElementById("contactFormSystem").reset();
-            setTimeout(function() { messageOutputAlert.style.display = "none"; }, 5000);
-        }
-    </script>
+    window.addEventListener('DOMContentLoaded', renderPortal);
+  </script>
 </body>
 </html>
