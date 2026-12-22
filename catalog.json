@@ -1,0 +1,27 @@
+{
+  "studio": "Vicky_Codes Interactive",
+  "games": [
+    {
+      "id": "car_race_3d",
+      "title": "Car Race 3D",
+      "developer": "Vicky_Codes (Godot)",
+      "version": "1.0.0",
+      "bannerUrl": "https://github.io",
+      "boxArtUrl": "https://github.io",
+      "downloadUrl": "",
+      "storeUrl": "https://vickycodesdev.github.io",
+      "writeup": "Built in Godot Engine by Vicky_Codes. Avoid oncoming obstacles down procedural acceleration tracks."
+    },
+    {
+      "id": "retro_platformer_2d",
+      "title": "Retro Platformer 2D",
+      "developer": "Vicky_Codes (Godot)",
+      "version": "1.0.0",
+      "bannerUrl": "https://github.io",
+      "boxArtUrl": "https://github.io",
+      "downloadUrl": "",
+      "storeUrl": "https://vickycodesdev.github.io",
+      "writeup": "Precision 2D platform jumping loop engine built in Godot."
+    }
+  ]
+}
