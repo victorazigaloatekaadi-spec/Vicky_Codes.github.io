@@ -1,14 +1,14 @@
 [
   {
-    "date": "2026-12-22",
-    "tag": "LAUNCHER v1.0",
-    "title": "Vicky_Codes Interactive Launcher Now Live",
-    "body": "Official desktop hub is live! Launch Godot builds offline, unpack .zip games, and sync studio updates directly from Vicky_Codes.github.io."
+    "date": "DEC 2026",
+    "tag": "LAUNCH v1.0",
+    "title": "VickyCodesLauncher v1.0.0 Officially Released!",
+    "body": "Built for Windows 10/11 (64-bit). Manage Car Race 3D, Retro Platformer 2D, and live indie horror titles from one hub."
   },
   {
-    "date": "2026-12-20",
-    "tag": "GODOT BUILD",
-    "title": "Car Race 3D & Retro Platformer 2D Added",
-    "body": "Both flagship Godot projects are now integrated into the Vicky_Codes library with borderless window support and automatic save backups."
+    "date": "DEC 2026",
+    "tag": "FUO DEVLOG",
+    "title": "Kicking Off 100-Level Computer Science at FUO",
+    "body": "New desktop tools, Godot builds, and interactive web systems are officially underway."
   }
 ]
