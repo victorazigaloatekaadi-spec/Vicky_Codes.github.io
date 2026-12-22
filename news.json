@@ -1,0 +1,21 @@
+{
+  "launcher_version": "1.0.0",
+  "download_url": "https://github.com",
+  "announcement": "Welcome to VickyCodesLauncher v1.0.0! New university-era builds coming soon.",
+  "news": [
+    {
+      "id": 1,
+      "title": "VickyCodesLauncher v1.0.0 Released!",
+      "date": "2026-12-22",
+      "category": "RELEASE",
+      "summary": "Initial Windows 64-bit release featuring Car Race 3D and Retro Platformer 2D."
+    },
+    {
+      "id": 2,
+      "title": "FUO 100-Level Dev Update",
+      "date": "2026-12-22",
+      "category": "DEVLOG",
+      "summary": "Officially kicked off Computer Science & Informatics at Federal University Otuoke."
+    }
+  ]
+}
