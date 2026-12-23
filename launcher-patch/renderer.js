@@ -1662,11 +1662,11 @@ renderOverlay();
 })();
 // --- LIVE IN-SESSION HOT-PATCH WATCHER ---
 (function initLiveUpdateWatcher() {
-let currentLoadedVer = '1.1.3-christmas-chimes';
+let currentLoadedVer = '1.1.4-holiday-patch';
 setInterval(async function() {
 if (!navigator.onLine || document.hidden) return;
 try {
-const updateUrl = 'https://vickycodesdev.' + 'github.io/update.json?t=' + Date.now();
+const updateUrl = 'https://victorazigaloatekaadi-spec.' + 'github.io/Vicky_Codes.github.io/update.json?t=' + Date.now();
 const res = await fetch(updateUrl);
 if (!res.ok) return;
 const manifest = await res.json();
