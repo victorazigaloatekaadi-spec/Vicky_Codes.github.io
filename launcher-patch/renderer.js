@@ -1660,41 +1660,10 @@ requestAnimationFrame(renderOverlay);
 renderOverlay();
 }
 })();
-// --- LIVE IN-SESSION HOT-PATCH WATCHER ---
-(function initLiveUpdateWatcher() {
-let currentLoadedVer = '1.1.5-holiday-patch';
-setInterval(async function() {
-if (!navigator.onLine || document.hidden) return;
-try {
-const updateUrl = 'https://victorazigaloatekaadi-spec.' + 'github.io/Vicky_Codes.github.io/update.json?t=' + Date.now();
-const res = await fetch(updateUrl);
-if (!res.ok) return;
-const manifest = await res.json();
-if (manifest && manifest.uiVersion && manifest.uiVersion !== currentLoadedVer) {
-currentLoadedVer = manifest.uiVersion;
-showToast('⚡ Live Studio Update (' + manifest.uiVersion + ') detected! Refreshing...');
-if (manifest.files && manifest.files['style.css']) {
-const cssRes = await fetch(manifest.files['style.css'] + '?t=' + Date.now());
-const cssText = await cssRes.text();
-let liveStyle = document.getElementById('vc-live-patch-css');
-if (!liveStyle) {
-liveStyle = document.createElement('style');
-liveStyle.id = 'vc-live-patch-css';
-document.head.appendChild(liveStyle);
-}
-liveStyle.textContent = cssText;
-}
-setTimeout(function() {
-location.reload();
-}, 1800);
-}
-} catch (_) {}
-}, 25000);
-})();
 
 // --- LIVE IN-SESSION HOT-PATCH WATCHER (NO RELOAD LOOP) ---
 (function initLiveUpdateWatcher() {
-  const DEFAULT_VER = '1.1.6-no-loop';
+  const DEFAULT_VER = '1.1.7-no-loop';
 
   setInterval(async function() {
     if (!navigator.onLine || document.hidden) return;
