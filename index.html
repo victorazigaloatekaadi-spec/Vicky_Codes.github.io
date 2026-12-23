@@ -813,10 +813,11 @@
 
     window.addEventListener('DOMContentLoaded', renderPortal);
 
-    (function() {
-  // 1. Add Desktop Sync Token Importer inside your Operative Access Portal
+    <script>
+(function() {
+  // 1. Desktop Sync Token Importer inside your Operative Access Portal
   const portalSection = document.querySelector('#user-portal, .portal-card, main');
-  if (portalSection) {
+  if (portalSection && !document.getElementById('web-sync-input')) {
     const syncBox = document.createElement('div');
     syncBox.style.cssText = 'margin-top:16px;padding:14px;background:rgba(0,210,255,0.06);border:1px solid rgba(0,210,255,0.3);border-radius:6px;';
     syncBox.innerHTML = `
@@ -841,6 +842,7 @@
         const decoded = JSON.parse(atob(raw.replace('VC-SYNC-', '')));
         localStorage.setItem('vc_operative_handle', decoded.handle || 'Vicky_Codes');
         localStorage.setItem('vc_xp', String(decoded.xp || 0));
+        if (decoded.rank) localStorage.setItem('vc_role', decoded.rank);
         msg.style.color = '#40c057';
         msg.textContent = 'Synced ' + decoded.handle + ' (' + decoded.xp + ' XP // ' + decoded.rank + ')! Refreshing portal...';
         setTimeout(function() { location.reload(); }, 1000);
@@ -853,41 +855,8 @@
 
   // 2. Desktop Launcher Auth Bridge (?launcher_auth=1)
   const params = new URLSearchParams(window.location.search);
-  if (params.get('launcher_auth') !== '1') return;
+  if (params.get('launcher_auth') !== '1' || document.getElementById('vc-auth-send')) return;
 
-  const bar = document.createElement('div');
-  bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#090b10;border-bottom:2px solid #00d2ff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,sans-serif;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.85);';
-  bar.innerHTML = `
-    <div>
-      <strong style="color:#fcaf17;letter-spacing:1px;">VICKY_CODES DESKTOP LAUNCHER // LINK REQUEST</strong>
-      <div style="font-size:12px;color:#8e98ad;">Authorize your PC Launcher with your Operative Handle.</div>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;">
-      <input id="vc-quick-handle" type="text" placeholder="Operative Handle" style="background:#141822;border:1px solid #00d2ff;color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;">
-      <button id="vc-auth-send" style="background:#fcaf17;color:#000;border:none;padding:9px 18px;font-weight:900;border-radius:4px;cursor:pointer;">AUTHORIZE LAUNCHER</button>
-    </div>
-  `;
-  document.body.prepend(bar);
-
-  const savedUser = localStorage.getItem('vc_operative_handle') || '';
-  if (savedUser) document.getElementById('vc-quick-handle').value = savedUser;
-
-  document.getElementById('vc-auth-send').onclick = function() {
-    const handle = document.getElementById('vc-quick-handle').value.trim() || savedUser || 'Vicky_Codes';
-    localStorage.setItem('vc_operative_handle', handle);
-    const payload = encodeURIComponent(JSON.stringify({
-      username: handle,
-      xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
-      role: 'FUO Operative'
-    }));
-    window.location.href = 'vickycodes-auth://callback?data=' + payload;
-  };
-})();
-(function() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('launcher_auth') !== '1') return;
-
-  // Create Rockstar-style Launcher Authorization Bar on your website
   const bar = document.createElement('div');
   bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#090b10;border-bottom:2px solid #00d2ff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,sans-serif;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.85);';
   bar.innerHTML = `
@@ -902,7 +871,6 @@
   `;
   document.body.prepend(bar);
 
-  // Pre-fill if user already has an active session in localStorage on your website
   const savedUser = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || '';
   if (savedUser) document.getElementById('vc-quick-handle').value = savedUser;
 
@@ -917,7 +885,6 @@
       role: localStorage.getItem('vc_role') || 'FUO Operative'
     }));
 
-    // Redirect to custom protocol URL that Electron intercepts cleanly
     window.location.href = 'vickycodes-auth://callback?data=' + payload;
   };
 })();
