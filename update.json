@@ -1,6 +1,8 @@
 {
-  "uiVersion": "1.0.1",
+  "uiVersion": "1.0.3-xmas",
   "files": {
-    "index.html": "https://victorazigaloatekaadi-spec.github.io/Vicky_Codes.github.io/launcher-patch/index.html"
+    "index.html": "https://victorazigaloatekaadi-spec.github.io/Vicky_Codes.github.io/launcher-patch/index.html",
+    "style.css": "https://victorazigaloatekaadi-spec.github.io/Vicky_Codes.github.io/launcher-patch/style.css",
+    "renderer.js": "https://victorazigaloatekaadi-spec.github.io/Vicky_Codes.github.io/launcher-patch/renderer.js"
   }
 }
