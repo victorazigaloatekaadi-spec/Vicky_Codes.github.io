@@ -1662,7 +1662,7 @@ renderOverlay();
 })();
 // --- LIVE IN-SESSION HOT-PATCH WATCHER ---
 (function initLiveUpdateWatcher() {
-let currentLoadedVer = '1.1.4-holiday-patch';
+let currentLoadedVer = '1.1.5-holiday-patch';
 setInterval(async function() {
 if (!navigator.onLine || document.hidden) return;
 try {
