@@ -37,8 +37,9 @@ function getSelectedGame() {
 }
 
 function renderProfile() {
-  const { username, xp, avatar, siteUrl, minimizeOnLaunch, autoBackupSaves } = appState.profile;
-  document.getElementById('rank-badge').textContent = 'RANK: ' + getRankTitle(xp || 0);
+  const { username, tag, xp, avatar, siteUrl, minimizeOnLaunch, autoBackupSaves } = appState.profile;
+  const activeTag = tag ? ' // ' + tag : '';
+  document.getElementById('rank-badge').textContent = 'RANK: ' + getRankTitle(xp || 0) + activeTag;
   document.getElementById('header-username').textContent = username;
   document.getElementById('xp-display').textContent = String(xp || 0).padStart(4, '0') + ' XP';
   document.getElementById('set-username').value = username;
@@ -753,6 +754,9 @@ document.getElementById('export-card-btn').onclick = async function() {
   ctx.fillStyle = '#fcaf17';
   ctx.font = 'bold 18px Segoe UI';
   ctx.fillText('RANK: ' + getRankTitle(xp) + '  |  ' + xp + ' XP', 46, 142);
+  ctx.fillStyle = '#00d2ff';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('TITLE: ' + (appState.profile.tag || 'Game Developer // FUO'), 46, 162);
 
   // Calculate total playtime across all games
   let totalMins = 0;
