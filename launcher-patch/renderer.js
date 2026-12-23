@@ -1256,7 +1256,8 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
     document.body.appendChild(lights);
   }
 
-     let activePianoCtx = null;
+  // 2. Full 4-Instrument Christmas Orchestra ("Jingle Bells" with Ding-Dong-Cling Bells)
+  let activePianoCtx = null;
 
   function stopHolidayPiano() {
     if (activePianoCtx) {
@@ -1277,15 +1278,11 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
       const btn = document.getElementById('xmas-music-btn');
       if (btn) btn.textContent = '⏹ STOP HOLIDAY MUSIC';
 
-      // Cozy holiday tempo multiplier (1.18 = gentle, warm Christmas pace)
       const T = 1.18;
-
-      // Note Frequencies (Hz)
       const C2 = 65.41, F2 = 87.31, G2 = 98.00, A2 = 110.00;
-      const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, B4 = 493.88;
+      const B3 = 246.94, C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, B4 = 493.88;
       const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880.00;
 
-      // Helper 1: Deep Warm String Bass
       function playBass(freq, time, dur) {
         const start = ctx.currentTime + time * T;
         const osc = ctx.createOscillator();
@@ -1301,7 +1298,6 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         osc.stop(start + dur * T + 0.4);
       }
 
-      // Helper 2: Warm Rhodes Piano Chord Pad
       function playChord(freqs, time, dur) {
         const start = ctx.currentTime + time * T;
         freqs.forEach(function(f) {
@@ -1319,17 +1315,15 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         });
       }
 
-      // Helper 3: Sparkling Celesta + Music-Box Lead Melody
       function playLeadBell(freq, time, dur) {
         const start = ctx.currentTime + time * T;
         const mainOsc = ctx.createOscillator();
         const chimeOsc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         mainOsc.type = 'triangle';
         chimeOsc.type = 'sine';
         mainOsc.frequency.setValueAtTime(freq, start);
-        chimeOsc.frequency.setValueAtTime(freq * 2, start); // Octave bell shimmer
+        chimeOsc.frequency.setValueAtTime(freq * 2, start);
 
         gain.gain.setValueAtTime(0.001, start);
         gain.gain.linearRampToValueAtTime(0.065, start + 0.015);
@@ -1344,45 +1338,51 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         chimeOsc.stop(start + dur * T + 0.5);
       }
 
-      // Helper 4: Soft Sleigh Bell Shake (High-passed noise burst)
-      const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
-      const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-
-      function playSleighBell(time) {
+      // Metallic Christmas Bells ("Ding! Dong! Cling! Cling!")
+      function playSleighBell(time, stepIndex) {
         const start = ctx.currentTime + time * T;
-        const src = ctx.createBufferSource();
-        src.buffer = noiseBuf;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(6800, start);
-        filter.Q.setValueAtTime(6, start);
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.022, start);
-        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.11);
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        src.start(start);
+        const bellPitches = [783.99, 523.25, 1318.51, 1567.98];
+        const baseFreq = bellPitches[stepIndex % bellPitches.length];
+
+        const partials = [
+          { ratio: 1.0, amp: 0.032, decay: 0.55 },
+          { ratio: 2.0, amp: 0.018, decay: 0.35 },
+          { ratio: 2.42, amp: 0.014, decay: 0.25 },
+          { ratio: 3.98, amp: 0.010, decay: 0.16 }
+        ];
+
+        partials.forEach(function(p) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq * p.ratio, start);
+
+          gain.gain.setValueAtTime(0.0005, start);
+          gain.gain.linearRampToValueAtTime(p.amp, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0002, start + p.decay);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + p.decay + 0.05);
+        });
       }
 
-      // Schedule Sleigh Bells every 0.52s across the 33s song
+      let stepIdx = 0;
       for (let b = 0; b < 32.5; b += 0.52) {
-        playSleighBell(b);
+        playSleighBell(b, stepIdx++);
       }
 
-      // Schedule Bass + Rich 3-Note Piano Chords
       const harmony = [
         [C2, [C4, E4, G4], 0.00, 1.9],
         [C2, [C4, E4, G4], 1.96, 1.9],
         [F2, [C4, F4, A4], 3.92, 1.9],
-        [G2, [B3 = 246.94, D4, G4], 5.88, 1.9],
+        [G2, [B3, D4, G4], 5.88, 1.9],
         [C2, [C4, E4, G4], 7.84, 1.9],
         [A2, [C4, E4, A4], 9.80, 1.9],
         [F2, [C4, F4, A4], 11.76, 1.1],
         [G2, [D4, G4, B4], 12.88, 2.2],
         [C2, [C4, E4, G4], 15.12, 0.85],
-        // Chorus Harmony
         [C2, [C4, E4, G4], 16.00, 2.0],
         [C2, [C4, E4, G4], 18.08, 1.9],
         [F2, [C4, F4, A4], 20.00, 1.05],
@@ -1399,7 +1399,6 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         playChord(h[1], h[2], h[3]);
       });
 
-      // Full Verse + Chorus Lead Melody
       const melody = [
         [G4, 0.00, 0.24], [E5, 0.28, 0.24], [D5, 0.56, 0.24], [C5, 0.84, 0.24], [G4, 1.12, 0.72],
         [G4, 1.96, 0.24], [E5, 2.24, 0.24], [D5, 2.52, 0.24], [C5, 2.80, 0.24], [A4, 3.08, 0.72],
@@ -1410,7 +1409,6 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         [A4, 11.76, 0.24], [F5, 12.04, 0.24], [E5, 12.32, 0.24], [D5, 12.60, 0.24],
         [G5, 12.88, 0.24], [G5, 13.16, 0.24], [G5, 13.44, 0.24], [G5, 13.72, 0.24],
         [A5, 14.00, 0.24], [G5, 14.28, 0.24], [F5, 14.56, 0.24], [D5, 14.84, 0.24], [C5, 15.12, 0.75],
-        // Chorus
         [E5, 16.00, 0.22], [E5, 16.26, 0.22], [E5, 16.52, 0.45],
         [E5, 17.04, 0.22], [E5, 17.30, 0.22], [E5, 17.56, 0.45],
         [E5, 18.08, 0.22], [G5, 18.34, 0.22], [C5, 18.60, 0.30], [D5, 18.94, 0.16], [E5, 19.14, 0.75],
@@ -1433,7 +1431,6 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
     } catch (_) {}
   }
 
-
   const musicBtn = document.getElementById('xmas-music-btn');
   if (musicBtn) {
     musicBtn.onclick = function() {
@@ -1441,11 +1438,10 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
         stopHolidayPiano();
       } else {
         playHolidayPianoChorus();
-        showToast('🎹 Playing Full Jingle Bells (Verse + Chorus)!');
+        showToast('🎄 Playing Christmas Orchestra (Ding! Dong! Cling!)');
       }
     };
   }
-
 
   document.addEventListener('click', function firstHolidayChime() {
     playHolidayPianoChorus();
@@ -1484,170 +1480,147 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
   // 4. Interactive Snowball Fight in Social Club
   window.triggerSnowballImpact = function() {
     document.body.classList.add('shake-hit');
-    setTimeout(function() { document.body.classList.remove('shake-hit'); }, 400);
-    for (let i = 0; i < 4; i++) {
-      const splat = document.createElement('div');
-      splat.className = 'snowball-splat';
-      splat.style.left = (15 + Math.random() * 65) + 'vw';
-      splat.style.top = (15 + Math.random() * 60) + 'vh';
-      document.body.appendChild(splat);
-      setTimeout(function() { splat.remove(); }, 2600);
-    }
-  };
-
-  const snowBtn = document.getElementById('throw-snowball-btn');
-  if (snowBtn) {
-    snowBtn.onclick = function() {
-      if (activeChatTarget === 'GLOBAL') return;
-      const me = sessionHandle || appState.profile.username;
-      const msgObj = {
-        msgId: me + '_snow_' + Date.now(),
-        room: 'DM',
-        isSnowball: true,
-        from: me,
-        to: activeChatTarget,
-        text: '❄️ SNOWBALL HIT! ' + me + ' pelted ' + activeChatTarget + ' with an icy snowball!',
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      };
-      if (!chatHistory[activeChatTarget]) chatHistory[activeChatTarget] = [];
-      chatHistory[activeChatTarget].push(msgObj);
-      renderChatMessages();
-      window.vickyAPI.socialSendChat(msgObj);
-      showToast('❄️ Threw a snowball at ' + activeChatTarget + '!');
-    };
-  }
-
-  // 5. Playable Arcade Mini-Game: "SANTA'S SLEIGH RUN"
-  const gameCanvas = document.getElementById('sleigh-game-canvas');
-  const startGameBtn = document.getElementById('start-sleigh-game-btn');
-  if (gameCanvas && startGameBtn) {
-    const gctx = gameCanvas.getContext('2d');
-    let running = false;
-    let sleighY = 110, velY = 0, score = 0, best = 0;
-    let obstacles = [], gifts = [];
-
-    function flap() {
-      if (!running) return;
-      velY = -4.6;
-    }
-
-    gameCanvas.onclick = flap;
-    document.addEventListener('keydown', function(e) {
-      if (e.code === 'Space' && document.getElementById('page-winterfest').classList.contains('active')) {
-        e.preventDefault();
-        flap();
-      }
-    });
-
-    startGameBtn.onclick = function() {
-      sleighY = 110; velY = 0; score = 0;
-      obstacles = [{ x: 540, y: 50 + Math.random() * 130 }];
-      gifts = [{ x: 400, y: 40 + Math.random() * 140 }];
-      running = true;
-      startGameBtn.textContent = '↻ RESTART RUN';
-      loopGame();
-    };
-
-    function loopGame() {
-      if (!running) return;
-      gctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-
-      // Physics
-      velY += 0.24;
-      sleighY += velY;
-      if (sleighY < 10) sleighY = 10;
-      if (sleighY > gameCanvas.height - 24) { running = false; }
-
-      // Draw Santa Sleigh
-      gctx.fillStyle = '#fcaf17';
-      gctx.font = 'bold 20px Segoe UI';
-      gctx.fillText('🛷🎅', 45, sleighY + 16);
-
-      // Move & Draw Gifts
-      gifts.forEach(function(g) {
-        g.x -= 3.2;
-        gctx.fillText('🎁', g.x, g.y);
-        if (Math.abs(g.x - 55) < 26 && Math.abs(g.y - (sleighY + 10)) < 24) {
-          score += 10;
-          g.x = 560 + Math.random() * 140;
-          g.y = 30 + Math.random() * 160;
-        }
-        if (g.x < -30) { g.x = 560; g.y = 30 + Math.random() * 160; }
-      });
-
-      // Move & Draw Storm Clouds
-      obstacles.forEach(function(o) {
-        o.x -= 3.8;
-        gctx.fillText('⛈', o.x, o.y);
-        if (Math.abs(o.x - 55) < 22 && Math.abs(o.y - (sleighY + 10)) < 20) {
-          running = false;
-        }
-        if (o.x < -30) { o.x = 550; o.y = 30 + Math.random() * 160; }
-      });
-
-      if (score > best) best = score;
-      document.getElementById('sleigh-live-score').textContent = 'SCORE: ' + score;
-      document.getElementById('sleigh-best-score').textContent = 'BEST: ' + best;
-
-      if (!running) {
-        gctx.fillStyle = '#ff3b5c';
-        gctx.font = '900 22px Segoe UI';
-        gctx.fillText('SLEIGH CRASHED! FINAL SCORE: ' + score, 95, 120);
-        return;
-      }
-      requestAnimationFrame(loopGame);
-    }
-  }
-
-  // 6. Clean Vector Canvas Overlay (Swaying Stockings, Soft Snow & Graceful 28s Sleigh)
-  if (!document.getElementById('xmas-vector-canvas')) {
-    const canvas = document.createElement('canvas');
-    canvas.id = 'xmas-vector-canvas';
-    document.body.appendChild(canvas);
-    const ctx = canvas.getContext('2d');
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 48;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const flakes = [];
-    for (let i = 0; i < 42; i++) {
-      flakes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.5 + Math.random() * 2.2,
-        vy: 0.5 + Math.random() * 0.9,
-        vx: (Math.random() - 0.5) * 0.4
-      });
-    }
-
-    function drawStocking(x, y, angle) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = '#d92638';
-      ctx.beginPath();
-      ctx.roundRect(-7, 8, 14, 24, 4);
-      ctx.roundRect(-7, 24, 22, 11, 5);
-      ctx.fill();
-      ctx.fillStyle = '#f8f9fa';
-      ctx.beginPath();
-      ctx.roundRect(-9, 6, 18, 7, 3);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    let sleighX = -240;
-    let t = 0;
-    function renderOverlay() {
-      if (!document.hidden) {
-        t += 0.018;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Garland String & 6 Stockings
+setTimeout(function() { document.body.classList.remove('shake-hit'); }, 400);
+for (let i = 0; i < 4; i++) {
+const splat = document.createElement('div');
+splat.className = 'snowball-splat';
+splat.style.left = (15 + Math.random() * 65) + 'vw';
+splat.style.top = (15 + Math.random() * 60) + 'vh';
+document.body.appendChild(splat);
+setTimeout(function() { splat.remove(); }, 2600);
+}
+};
+const snowBtn = document.getElementById('throw-snowball-btn');
+if (snowBtn) {
+snowBtn.onclick = function() {
+if (activeChatTarget === 'GLOBAL') return;
+const me = sessionHandle || appState.profile.username;
+const msgObj = {
+msgId: me + 'snow' + Date.now(),
+room: 'DM',
+isSnowball: true,
+from: me,
+to: activeChatTarget,
+text: '❄️ SNOWBALL HIT! ' + me + ' pelted ' + activeChatTarget + ' with an icy snowball!',
+time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+};
+if (!chatHistory[activeChatTarget]) chatHistory[activeChatTarget] = [];
+chatHistory[activeChatTarget].push(msgObj);
+renderChatMessages();
+window.vickyAPI.socialSendChat(msgObj);
+showToast('❄️ Threw a snowball at ' + activeChatTarget + '!');
+};
+}
+// 5. Playable Arcade Mini-Game: "SANTA'S SLEIGH RUN"
+const gameCanvas = document.getElementById('sleigh-game-canvas');
+const startGameBtn = document.getElementById('start-sleigh-game-btn');
+if (gameCanvas && startGameBtn) {
+const gctx = gameCanvas.getContext('2d');
+let running = false;
+let sleighY = 110, velY = 0, score = 0, best = 0;
+let obstacles = [], gifts = [];
+function flap() {
+if (!running) return;
+velY = -4.6;
+}
+gameCanvas.onclick = flap;
+document.addEventListener('keydown', function(e) {
+if (e.code === 'Space' && document.getElementById('page-winterfest').classList.contains('active')) {
+e.preventDefault();
+flap();
+}
+});
+startGameBtn.onclick = function() {
+sleighY = 110; velY = 0; score = 0;
+obstacles = [{ x: 540, y: 50 + Math.random() * 130 }];
+gifts = [{ x: 400, y: 40 + Math.random() * 140 }];
+running = true;
+startGameBtn.textContent = '↻ RESTART RUN';
+loopGame();
+};
+function loopGame() {
+if (!running) return;
+gctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+velY += 0.24;
+sleighY += velY;
+if (sleighY < 10) sleighY = 10;
+if (sleighY > gameCanvas.height - 24) { running = false; }
+gctx.fillStyle = '#fcaf17';
+gctx.font = 'bold 20px Segoe UI';
+gctx.fillText('🛷🎅', 45, sleighY + 16);
+gifts.forEach(function(g) {
+g.x -= 3.2;
+gctx.fillText('🎁', g.x, g.y);
+if (Math.abs(g.x - 55) < 26 && Math.abs(g.y - (sleighY + 10)) < 24) {
+score += 10;
+g.x = 560 + Math.random() * 140;
+g.y = 30 + Math.random() * 160;
+}
+if (g.x < -30) { g.x = 560; g.y = 30 + Math.random() * 160; }
+});
+obstacles.forEach(function(o) {
+o.x -= 3.8;
+gctx.fillText('⛈', o.x, o.y);
+if (Math.abs(o.x - 55) < 22 && Math.abs(o.y - (sleighY + 10)) < 20) {
+running = false;
+}
+if (o.x < -30) { o.x = 550; o.y = 30 + Math.random() * 160; }
+});
+if (score > best) best = score;
+document.getElementById('sleigh-live-score').textContent = 'SCORE: ' + score;
+document.getElementById('sleigh-best-score').textContent = 'BEST: ' + best;
+if (!running) {
+gctx.fillStyle = '#ff3b5c';
+gctx.font = '900 22px Segoe UI';
+gctx.fillText('SLEIGH CRASHED! FINAL SCORE: ' + score, 95, 120);
+return;
+}
+requestAnimationFrame(loopGame);
+}
+}
+// 6. Clean Vector Canvas Overlay (Swaying Stockings, Soft Snow & Graceful Sleigh)
+if (!document.getElementById('xmas-vector-canvas')) {
+const canvas = document.createElement('canvas');
+canvas.id = 'xmas-vector-canvas';
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+function resize() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight - 48;
+}
+resize();
+window.addEventListener('resize', resize);
+const flakes = [];
+for (let i = 0; i < 42; i++) {
+flakes.push({
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height,
+r: 1.5 + Math.random() * 2.2,
+vy: 0.5 + Math.random() * 0.9,
+vx: (Math.random() - 0.5) * 0.4
+});
+}
+function drawStocking(x, y, angle) {
+ctx.save();
+ctx.translate(x, y);
+ctx.rotate(angle);
+ctx.fillStyle = '#d92638';
+ctx.beginPath();
+ctx.roundRect(-7, 8, 14, 24, 4);
+ctx.roundRect(-7, 24, 22, 11, 5);
+ctx.fill();
+ctx.fillStyle = '#f8f9fa';
+ctx.beginPath();
+ctx.roundRect(-9, 6, 18, 7, 3);
+ctx.fill();
+ctx.restore();
+}
+let sleighX = -240;
+let t = 0;
+function renderOverlay() {
+if (!document.hidden) {
+t += 0.018;
+ctx.clearRect(0, 0, canvas.width, canvas.height);
 const startX = 310, endX = canvas.width - 40;
 if (endX > startX + 120) {
 ctx.strokeStyle = 'rgba(252, 175, 23, 0.35)';
@@ -1663,7 +1636,6 @@ const sy = 27 + Math.sin(ratio * Math.PI) * 7;
 drawStocking(sx, sy, Math.sin(t * 2 + s) * 0.11);
 }
 }
-// Gentle Snowfall
 ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
 for (let i = 0; i < flakes.length; i++) {
 const f = flakes[i];
@@ -1674,7 +1646,6 @@ ctx.beginPath();
 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
 ctx.fill();
 }
-// Slow, Graceful Santa Sleigh Glide (~28 seconds across screen)
 sleighX += 0.85;
 if (sleighX > canvas.width + 140) sleighX = -240;
 ctx.font = '20px Segoe UI';
@@ -1684,6 +1655,37 @@ requestAnimationFrame(renderOverlay);
 }
 renderOverlay();
 }
+})();
+// --- LIVE IN-SESSION HOT-PATCH WATCHER ---
+(function initLiveUpdateWatcher() {
+let currentLoadedVer = '1.1.3-christmas-chimes';
+setInterval(async function() {
+if (!navigator.onLine || document.hidden) return;
+try {
+const updateUrl = 'https://vickycodesdev.' + 'github.io/update.json?t=' + Date.now();
+const res = await fetch(updateUrl);
+if (!res.ok) return;
+const manifest = await res.json();
+if (manifest && manifest.uiVersion && manifest.uiVersion !== currentLoadedVer) {
+currentLoadedVer = manifest.uiVersion;
+showToast('⚡ Live Studio Update (' + manifest.uiVersion + ') detected! Refreshing...');
+if (manifest.files && manifest.files['style.css']) {
+const cssRes = await fetch(manifest.files['style.css'] + '?t=' + Date.now());
+const cssText = await cssRes.text();
+let liveStyle = document.getElementById('vc-live-patch-css');
+if (!liveStyle) {
+liveStyle = document.createElement('style');
+liveStyle.id = 'vc-live-patch-css';
+document.head.appendChild(liveStyle);
+}
+liveStyle.textContent = cssText;
+}
+setTimeout(function() {
+location.reload();
+}, 1800);
+}
+} catch (_) {}
+}, 25000);
 })();
 
 // --- LIVE IN-SESSION HOT-PATCH WATCHER (UPDATES WHILE LAUNCHER IS OPEN) ---
