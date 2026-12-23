@@ -1230,52 +1230,66 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
   }
 };
 
-// --- CHRISTMAS 2026 DELUXE HOLIDAY PATCH (SOCKS, FLYING SANTA & BRIGHT SNOW) ---
-(function initChristmasDeluxe() {
+// --- VICKY_CODES WINTER WONDERLAND 2026 PATCH ---
+(function initWinterWonderland() {
   const ticker = document.getElementById('ticker-text');
   if (ticker) {
-    ticker.innerHTML = '🎄 <strong style="color:#fcaf17;">MERRY CHRISTMAS 2026 FROM VICKY_CODES!</strong> // HOLIDAY EDITION ACTIVE // HAPPY GAMING FROM FUO!';
+    ticker.innerHTML = '🎄 <strong style="color:#fcaf17;">MERRY CHRISTMAS 2026 FROM VICKY_CODES!</strong> // WINTER WONDERLAND EDITION // HAPPY HOLIDAYS!';
   }
 
-  // 1. Add Swaying Hanging Stockings & Bells along the top stage
+  // 1. Twinkling Fairy Lights along Header Edge
+  if (!document.getElementById('xmas-lights-bar')) {
+    const lights = document.createElement('div');
+    lights.id = 'xmas-lights-bar';
+    lights.className = 'xmas-lights-bar';
+    let bulbsHTML = '';
+    for (let i = 0; i < 28; i++) {
+      bulbsHTML += '<span class="xmas-bulb"></span>';
+    }
+    lights.innerHTML = bulbsHTML;
+    document.body.appendChild(lights);
+  }
+
+  // 2. Swaying Stockings, Bells & Gifts
   if (!document.getElementById('xmas-garland-bar')) {
     const garland = document.createElement('div');
     garland.id = 'xmas-garland-bar';
     garland.className = 'xmas-garland';
-    const items = ['🧦', '🔔', '🎁', '🧦', '🎄', '🧦', '🔔', '🧦'];
+    const items = ['🧦', '🔔', '🎁', '🎄', '🧦', '🔔', '🎁', '🧦'];
     garland.innerHTML = items.map(function(icon) {
       return '<span class="xmas-sock">' + icon + '</span>';
     }).join('');
     document.body.appendChild(garland);
   }
 
-  // 2. Bright, Glowing Snowflakes (spawns every 320ms, auto-cleans)
+  // 3. Peaceful Snowfall (Auto-fades cleanly at 96vh so window never scrolls)
   setInterval(function() {
     if (document.hidden) return;
     const flake = document.createElement('div');
     flake.className = 'xmas-snowflake';
-    flake.textContent = Math.random() > 0.35 ? '❄' : '❅';
-    flake.style.left = Math.random() * 100 + 'vw';
-    flake.style.fontSize = (14 + Math.random() * 12) + 'px';
-    const duration = 4.5 + Math.random() * 3.5;
+    flake.textContent = Math.random() > 0.4 ? '❄' : '•';
+    flake.style.left = (Math.random() * 98) + 'vw';
+    flake.style.fontSize = (11 + Math.random() * 9) + 'px';
+    const duration = 6 + Math.random() * 4;
     flake.style.animationDuration = duration + 's';
     document.body.appendChild(flake);
     setTimeout(function() { flake.remove(); }, duration * 1000);
-  }, 320);
+  }, 420);
 
-  // 3. Flying Santa & Reindeer Sleigh across the sky every 16 seconds
+  // 4. Slow, Graceful Santa Sleigh Glide (24s flight every 32 seconds)
   function launchSantaSleigh() {
     if (document.hidden) return;
     const sleigh = document.createElement('div');
     sleigh.className = 'xmas-sleigh';
-    sleigh.textContent = '✨🛷🎅🦌🦌🦌  HO! HO! HO!';
+    sleigh.textContent = '✨ 🛷🎅🦌🦌🦌  Merry Christmas!';
     document.body.appendChild(sleigh);
-    setTimeout(function() { sleigh.remove(); }, 11500);
+    setTimeout(function() { sleigh.remove(); }, 24500);
   }
 
-  setTimeout(launchSantaSleigh, 2500);
-  setInterval(launchSantaSleigh, 16000);
+  setTimeout(launchSantaSleigh, 3000);
+  setInterval(launchSantaSleigh, 32000);
 })();
+
 
 
 
