@@ -1256,7 +1256,7 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
     document.body.appendChild(lights);
   }
 
-   let activePianoCtx = null;
+     let activePianoCtx = null;
 
   function stopHolidayPiano() {
     if (activePianoCtx) {
@@ -1264,7 +1264,7 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
       activePianoCtx = null;
     }
     const btn = document.getElementById('xmas-music-btn');
-    if (btn) btn.textContent = '🎹 PLAY FULL JINGLE BELLS';
+    if (btn) btn.textContent = '🎄 PLAY CHRISTMAS ORCHESTRA';
   }
 
   function playHolidayPianoChorus() {
@@ -1275,92 +1275,164 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
       activePianoCtx = ctx;
 
       const btn = document.getElementById('xmas-music-btn');
-      if (btn) btn.textContent = '⏹ STOP HOLIDAY PIANO';
+      if (btn) btn.textContent = '⏹ STOP HOLIDAY MUSIC';
 
-      // Bass & Melody Frequencies (Hz)
-      const C3 = 130.81, F3 = 174.61, G3 = 196.00, A3 = 220.00;
-      const G4 = 392.00, A4 = 440.00, B4 = 493.88;
+      // Cozy holiday tempo multiplier (1.18 = gentle, warm Christmas pace)
+      const T = 1.18;
+
+      // Note Frequencies (Hz)
+      const C2 = 65.41, F2 = 87.31, G2 = 98.00, A2 = 110.00;
+      const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, B4 = 493.88;
       const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880.00;
 
-      // Full Song: Verse ("Dashing through the snow...") + Full Chorus ("Jingle bells...")
-      const notes = [
-        // --- VERSE ---
-        [C3, 0.00, 1.8, 0.04],
-        [G4, 0.00, 0.24, 0.06], [E5, 0.28, 0.24, 0.06], [D5, 0.56, 0.24, 0.06], [C5, 0.84, 0.24, 0.06], [G4, 1.12, 0.72, 0.065],
-        [C3, 1.96, 1.8, 0.04],
-        [G4, 1.96, 0.24, 0.06], [E5, 2.24, 0.24, 0.06], [D5, 2.52, 0.24, 0.06], [C5, 2.80, 0.24, 0.06], [A4, 3.08, 0.72, 0.065],
-        [F3, 3.92, 1.8, 0.04],
-        [A4, 3.92, 0.24, 0.06], [F5, 4.20, 0.24, 0.06], [E5, 4.48, 0.24, 0.06], [D5, 4.76, 0.24, 0.06], [B4, 5.04, 0.72, 0.065],
-        [G3, 5.88, 1.8, 0.04],
-        [G5, 5.88, 0.24, 0.06], [G5, 6.16, 0.24, 0.06], [F5, 6.44, 0.24, 0.06], [D5, 6.72, 0.24, 0.06], [E5, 7.00, 0.72, 0.065],
-
-        // --- VERSE PART 2 ---
-        [C3, 7.84, 1.8, 0.04],
-        [G4, 7.84, 0.24, 0.06], [E5, 8.12, 0.24, 0.06], [D5, 8.40, 0.24, 0.06], [C5, 8.68, 0.24, 0.06], [G4, 8.96, 0.72, 0.065],
-        [A3, 9.80, 1.8, 0.04],
-        [G4, 9.80, 0.24, 0.06], [E5, 10.08, 0.24, 0.06], [D5, 10.36, 0.24, 0.06], [C5, 10.64, 0.24, 0.06], [A4, 10.92, 0.72, 0.065],
-        [F3, 11.76, 1.8, 0.04],
-        [A4, 11.76, 0.24, 0.06], [F5, 12.04, 0.24, 0.06], [E5, 12.32, 0.24, 0.06], [D5, 12.60, 0.24, 0.06],
-        [G3, 12.88, 1.8, 0.04],
-        [G5, 12.88, 0.24, 0.06], [G5, 13.16, 0.24, 0.06], [G5, 13.44, 0.24, 0.06], [G5, 13.72, 0.24, 0.06],
-        [A5, 14.00, 0.24, 0.065], [G5, 14.28, 0.24, 0.06], [F5, 14.56, 0.24, 0.06], [D5, 14.84, 0.24, 0.06], [C5, 15.12, 0.75, 0.07],
-
-        // --- CHORUS ("Jingle bells, jingle bells...") ---
-        [C3, 16.00, 1.9, 0.045],
-        [E5, 16.00, 0.22, 0.065], [E5, 16.26, 0.22, 0.065], [E5, 16.52, 0.45, 0.07],
-        [E5, 17.04, 0.22, 0.065], [E5, 17.30, 0.22, 0.065], [E5, 17.56, 0.45, 0.07],
-        [C3, 18.08, 1.8, 0.045],
-        [E5, 18.08, 0.22, 0.065], [G5, 18.34, 0.22, 0.065], [C5, 18.60, 0.30, 0.065], [D5, 18.94, 0.16, 0.06], [E5, 19.14, 0.75, 0.075],
-        [F3, 20.00, 1.8, 0.045],
-        [F5, 20.00, 0.22, 0.065], [F5, 20.26, 0.22, 0.065], [F5, 20.52, 0.32, 0.065], [F5, 20.86, 0.16, 0.06],
-        [C3, 21.06, 1.0, 0.045],
-        [F5, 21.06, 0.22, 0.065], [E5, 21.32, 0.22, 0.065], [E5, 21.58, 0.22, 0.065], [E5, 21.82, 0.14, 0.06], [E5, 21.98, 0.14, 0.06],
-        [G3, 22.16, 1.9, 0.045],
-        [E5, 22.16, 0.22, 0.065], [D5, 22.42, 0.22, 0.065], [D5, 22.68, 0.22, 0.065], [E5, 22.94, 0.22, 0.065], [D5, 23.20, 0.42, 0.065], [G5, 23.68, 0.55, 0.075],
-
-        // --- CHORUS ENDING ("Oh what fun it is to ride...") ---
-        [C3, 24.35, 1.9, 0.045],
-        [E5, 24.35, 0.22, 0.065], [E5, 24.61, 0.22, 0.065], [E5, 24.87, 0.45, 0.07],
-        [E5, 25.39, 0.22, 0.065], [E5, 25.65, 0.22, 0.065], [E5, 25.91, 0.45, 0.07],
-        [C3, 26.43, 1.8, 0.045],
-        [E5, 26.43, 0.22, 0.065], [G5, 26.69, 0.22, 0.065], [C5, 26.95, 0.30, 0.065], [D5, 27.29, 0.16, 0.06], [E5, 27.49, 0.75, 0.075],
-        [F3, 28.35, 1.8, 0.045],
-        [F5, 28.35, 0.22, 0.065], [F5, 28.61, 0.22, 0.065], [F5, 28.87, 0.32, 0.065], [F5, 29.21, 0.16, 0.06],
-        [F5, 29.41, 0.22, 0.065], [E5, 29.67, 0.22, 0.065], [E5, 29.93, 0.22, 0.065], [E5, 30.17, 0.14, 0.06], [E5, 30.33, 0.14, 0.06],
-        [G3, 30.51, 1.5, 0.045],
-        [G5, 30.51, 0.22, 0.065], [G5, 30.77, 0.22, 0.065], [F5, 31.03, 0.22, 0.065], [D5, 31.29, 0.22, 0.065],
-        [C3, 31.60, 1.4, 0.055],
-        [C5, 31.60, 1.10, 0.08]
-      ];
-
-      notes.forEach(function(n) {
-        const start = ctx.currentTime + n[1];
+      // Helper 1: Deep Warm String Bass
+      function playBass(freq, time, dur) {
+        const start = ctx.currentTime + time * T;
         const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'triangle';
-        overtone.type = 'sine';
-        osc.frequency.setValueAtTime(n[0], start);
-        overtone.frequency.setValueAtTime(n[0] * 2, start);
-
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
         gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(n[3], start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0005, start + n[2] + 0.4);
-
+        gain.gain.linearRampToValueAtTime(0.09, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur * T + 0.35);
         osc.connect(gain);
-        overtone.connect(gain);
         gain.connect(ctx.destination);
         osc.start(start);
-        overtone.start(start);
-        osc.stop(start + n[2] + 0.45);
-        overtone.stop(start + n[2] + 0.45);
+        osc.stop(start + dur * T + 0.4);
+      }
+
+      // Helper 2: Warm Rhodes Piano Chord Pad
+      function playChord(freqs, time, dur) {
+        const start = ctx.currentTime + time * T;
+        freqs.forEach(function(f) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.025, start + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0005, start + dur * T + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur * T + 0.5);
+        });
+      }
+
+      // Helper 3: Sparkling Celesta + Music-Box Lead Melody
+      function playLeadBell(freq, time, dur) {
+        const start = ctx.currentTime + time * T;
+        const mainOsc = ctx.createOscillator();
+        const chimeOsc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        mainOsc.type = 'triangle';
+        chimeOsc.type = 'sine';
+        mainOsc.frequency.setValueAtTime(freq, start);
+        chimeOsc.frequency.setValueAtTime(freq * 2, start); // Octave bell shimmer
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.065, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0005, start + dur * T + 0.45);
+
+        mainOsc.connect(gain);
+        chimeOsc.connect(gain);
+        gain.connect(ctx.destination);
+        mainOsc.start(start);
+        chimeOsc.start(start);
+        mainOsc.stop(start + dur * T + 0.5);
+        chimeOsc.stop(start + dur * T + 0.5);
+      }
+
+      // Helper 4: Soft Sleigh Bell Shake (High-passed noise burst)
+      const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+      function playSleighBell(time) {
+        const start = ctx.currentTime + time * T;
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(6800, start);
+        filter.Q.setValueAtTime(6, start);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.022, start);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.11);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(start);
+      }
+
+      // Schedule Sleigh Bells every 0.52s across the 33s song
+      for (let b = 0; b < 32.5; b += 0.52) {
+        playSleighBell(b);
+      }
+
+      // Schedule Bass + Rich 3-Note Piano Chords
+      const harmony = [
+        [C2, [C4, E4, G4], 0.00, 1.9],
+        [C2, [C4, E4, G4], 1.96, 1.9],
+        [F2, [C4, F4, A4], 3.92, 1.9],
+        [G2, [B3 = 246.94, D4, G4], 5.88, 1.9],
+        [C2, [C4, E4, G4], 7.84, 1.9],
+        [A2, [C4, E4, A4], 9.80, 1.9],
+        [F2, [C4, F4, A4], 11.76, 1.1],
+        [G2, [D4, G4, B4], 12.88, 2.2],
+        [C2, [C4, E4, G4], 15.12, 0.85],
+        // Chorus Harmony
+        [C2, [C4, E4, G4], 16.00, 2.0],
+        [C2, [C4, E4, G4], 18.08, 1.9],
+        [F2, [C4, F4, A4], 20.00, 1.05],
+        [C2, [C4, E4, G4], 21.06, 1.05],
+        [G2, [D4, G4, B4], 22.16, 2.1],
+        [C2, [C4, E4, G4], 24.35, 2.0],
+        [C2, [C4, E4, G4], 26.43, 1.9],
+        [F2, [C4, F4, A4], 28.35, 2.1],
+        [G2, [D4, G4, B4], 30.51, 1.05],
+        [C2, [C4, E4, G4], 31.60, 1.5]
+      ];
+      harmony.forEach(function(h) {
+        playBass(h[0], h[2], h[3]);
+        playChord(h[1], h[2], h[3]);
       });
+
+      // Full Verse + Chorus Lead Melody
+      const melody = [
+        [G4, 0.00, 0.24], [E5, 0.28, 0.24], [D5, 0.56, 0.24], [C5, 0.84, 0.24], [G4, 1.12, 0.72],
+        [G4, 1.96, 0.24], [E5, 2.24, 0.24], [D5, 2.52, 0.24], [C5, 2.80, 0.24], [A4, 3.08, 0.72],
+        [A4, 3.92, 0.24], [F5, 4.20, 0.24], [E5, 4.48, 0.24], [D5, 4.76, 0.24], [B4, 5.04, 0.72],
+        [G5, 5.88, 0.24], [G5, 6.16, 0.24], [F5, 6.44, 0.24], [D5, 6.72, 0.24], [E5, 7.00, 0.72],
+        [G4, 7.84, 0.24], [E5, 8.12, 0.24], [D5, 8.40, 0.24], [C5, 8.68, 0.24], [G4, 8.96, 0.72],
+        [G4, 9.80, 0.24], [E5, 10.08, 0.24], [D5, 10.36, 0.24], [C5, 10.64, 0.24], [A4, 10.92, 0.72],
+        [A4, 11.76, 0.24], [F5, 12.04, 0.24], [E5, 12.32, 0.24], [D5, 12.60, 0.24],
+        [G5, 12.88, 0.24], [G5, 13.16, 0.24], [G5, 13.44, 0.24], [G5, 13.72, 0.24],
+        [A5, 14.00, 0.24], [G5, 14.28, 0.24], [F5, 14.56, 0.24], [D5, 14.84, 0.24], [C5, 15.12, 0.75],
+        // Chorus
+        [E5, 16.00, 0.22], [E5, 16.26, 0.22], [E5, 16.52, 0.45],
+        [E5, 17.04, 0.22], [E5, 17.30, 0.22], [E5, 17.56, 0.45],
+        [E5, 18.08, 0.22], [G5, 18.34, 0.22], [C5, 18.60, 0.30], [D5, 18.94, 0.16], [E5, 19.14, 0.75],
+        [F5, 20.00, 0.22], [F5, 20.26, 0.22], [F5, 20.52, 0.32], [F5, 20.86, 0.16],
+        [F5, 21.06, 0.22], [E5, 21.32, 0.22], [E5, 21.58, 0.22], [E5, 21.82, 0.14], [E5, 21.98, 0.14],
+        [E5, 22.16, 0.22], [D5, 22.42, 0.22], [D5, 22.68, 0.22], [E5, 22.94, 0.22], [D5, 23.20, 0.42], [G5, 23.68, 0.55],
+        [E5, 24.35, 0.22], [E5, 24.61, 0.22], [E5, 24.87, 0.45],
+        [E5, 25.39, 0.22], [E5, 25.65, 0.22], [E5, 25.91, 0.45],
+        [E5, 26.43, 0.22], [G5, 26.69, 0.22], [C5, 26.95, 0.30], [D5, 27.29, 0.16], [E5, 27.49, 0.75],
+        [F5, 28.35, 0.22], [F5, 28.61, 0.22], [F5, 28.87, 0.32], [F5, 29.21, 0.16],
+        [F5, 29.41, 0.22], [E5, 29.67, 0.22], [E5, 29.93, 0.22], [E5, 30.17, 0.14], [E5, 30.33, 0.14],
+        [G5, 30.51, 0.22], [G5, 30.77, 0.22], [F5, 31.03, 0.22], [D5, 31.29, 0.22],
+        [C5, 31.60, 1.15]
+      ];
+      melody.forEach(function(m) { playLeadBell(m[0], m[1], m[2]); });
 
       setTimeout(function() {
         if (activePianoCtx === ctx) stopHolidayPiano();
-      }, 33200);
+      }, 39500);
     } catch (_) {}
   }
+
 
   const musicBtn = document.getElementById('xmas-music-btn');
   if (musicBtn) {
@@ -1612,6 +1684,42 @@ requestAnimationFrame(renderOverlay);
 }
 renderOverlay();
 }
+})();
+
+// --- LIVE IN-SESSION HOT-PATCH WATCHER (UPDATES WHILE LAUNCHER IS OPEN) ---
+(function initLiveUpdateWatcher() {
+  let currentLoadedVer = '1.1.2-winter-orchestra';
+
+  setInterval(async function() {
+    if (!navigator.onLine || document.hidden) return;
+    try {
+      const updateUrl = 'https://vickycodesdev.' + 'github.io/update.json?t=' + Date.now();
+      const res = await fetch(updateUrl);
+      if (!res.ok) return;
+      const manifest = await res.json();
+
+      if (manifest && manifest.uiVersion && manifest.uiVersion !== currentLoadedVer) {
+        currentLoadedVer = manifest.uiVersion;
+        showToast('⚡ Live Studio Update (' + manifest.uiVersion + ') detected! Refreshing...');
+
+        if (manifest.files && manifest.files['style.css']) {
+          const cssRes = await fetch(manifest.files['style.css'] + '?t=' + Date.now());
+          const cssText = await cssRes.text();
+          let liveStyle = document.getElementById('vc-live-patch-css');
+          if (!liveStyle) {
+            liveStyle = document.createElement('style');
+            liveStyle.id = 'vc-live-patch-css';
+            document.head.appendChild(liveStyle);
+          }
+          liveStyle.textContent = cssText;
+        }
+
+        setTimeout(function() {
+          location.reload();
+        }, 1800);
+      }
+    } catch (_) {}
+  }, 25000);
 })();
 
 
