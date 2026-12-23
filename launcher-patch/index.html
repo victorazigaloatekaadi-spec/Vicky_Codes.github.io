@@ -1,1 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vicky_Codes Interactive Launcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="ambient-bg-video" class="ambient-bg hidden" autoplay loop muted playsinline></video>
+  <canvas id="ambient-bg-canvas" class="ambient-bg hidden"></canvas>
+  <header class="master-header">
+    <div class="header-left">
+      <div class="vc-emblem">VC<span>★</span></div>
+      <nav class="top-nav">
+        <button class="top-nav-btn active" data-page="games">LIBRARY</button>
+        <button class="top-nav-btn" data-page="discover">DISCOVER & HORROR</button>
+        <button class="top-nav-btn" data-page="devlogs">DEVLOGS</button>
+        <button class="top-nav-btn" data-page="social">SOCIAL <span id="online-count-badge" class="social-pill">0</span></button>
+        <button class="top-nav-btn" data-page="backups">SAVE BACKUPS</button>
+        <button class="top-nav-btn" data-page="settings">SETTINGS</button>
+      </nav>
+    </div>
 
+    <div class="header-right">
+      <div class="xp-pill" id="xp-display">0120 XP</div>
+      <div class="profile-trigger" id="profile-btn" title="Operative Profile">
+        <img id="header-avatar-img" class="hidden" alt="Avatar">
+        <span id="header-avatar-fallback">VC</span>
+        <span id="header-username">Vicky_Codes</span>
+      </div>
+      <div class="win-controls">
+        <button id="min-btn">—</button>
+        <button id="max-btn">☐</button>
+        <button id="close-btn" class="close">✕</button>
+      </div>
+    </div>
+  </header>
+
+<div class="studio-ticker" id="studio-ticker">
+  <span class="ticker-badge" id="net-badge">● SYNCING</span>
+  <div class="ticker-track">
+    <span id="ticker-text" style="color:#40c057;">★ HOT-PATCH v1.0.1 SUCCESSFUL // LIVE UPDATE ENGINE VERIFIED!</span>
+  </div>
+  <span class="rank-badge" id="rank-badge">RANK: SYSTEMS CODER</span>
+</div>
+
+  <div id="page-games" class="page-view active">
+    <aside class="game-rail">
+      <div class="rail-top">
+        <span class="rail-label">DEPLOYMENTS</span>
+        <div class="rail-actions">
+          <button id="install-zip-btn" class="mini-btn cyan" title="Unpack & Install Downloaded .ZIP">📦 .ZIP</button>
+          <button id="scan-pc-btn" class="mini-btn" title="Scan PC for .EXE">🔍</button>
+          <button id="add-game-btn" class="mini-btn gold" title="Add Game Manually">+</button>
+        </div>
+      </div>
+
+      <div class="rail-filters">
+        <button class="filter-chip active" data-filter="all">ALL</button>
+        <button class="filter-chip" data-filter="favorites">★ FAVS</button>
+        <button class="filter-chip" data-filter="installed">READY</button>
+      </div>
+
+      <ul id="game-list" class="game-list"></ul>
+    </aside>
+
+    <main class="game-stage">
+      <section class="hero-stage" id="hero-stage">
+      <video id="hero-video" class="hero-video hidden" autoplay loop muted playsinline></video>
+        <div class="hero-vignette"></div>
+        <div class="hero-inner">
+          <div class="hero-meta-top">
+            <span class="studio-pill" id="game-dev">VICKY_CODES (GODOT)</span>
+            <span class="year-pill" id="game-year">2026</span>
+            <span class="studio-pill hidden" id="verified-badge" style="color: #40c057;">🛡 VERIFIED BUILD</span>
+          </div>
+
+          <div class="title-display">
+            <img id="hero-logo-img" class="hero-logo hidden" alt="Game Logo">
+            <h1 id="game-title">CAR RACE 3D</h1>
+          </div>
+
+          <div class="hero-controls">
+            <button id="play-btn" class="btn-play">▶ PLAY</button>
+            <button id="fav-btn" class="btn-square" title="Favorite">☆</button>
+            <button id="quick-art-btn" class="btn-square" title="Cover Art">🖼</button>
+            <button id="quick-settings-btn" class="btn-square" title="Engine Options">⚙</button>
+            <button id="pin-desktop-btn" class="btn-square" title="Pin Desktop Shortcut">📌</button>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-item"><span>STATUS</span><strong id="tele-status">READY</strong></div>
+            <div class="tele-item"><span>TIME PLAYED</span><strong id="tele-playtime">0.0 HRS</strong></div>
+            <div class="tele-item"><span>LAST SESSION</span><strong id="tele-lastplayed">NEVER</strong></div>
+            <div class="tele-item"><span>WINDOW MODE</span><strong id="tele-window">BORDERLESS</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stage-body">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-subtab="overview">OVERVIEW</button>
+          <button class="sub-tab" data-subtab="artwork">COVER ART</button>
+          <button class="sub-tab" data-subtab="launch">GODOT & LAUNCH OPTIONS</button>
+          <button class="sub-tab" data-subtab="files">FILES & UNINSTALL</button>
+          <button class="sub-tab" data-subtab="screenshots">SCREENSHOTS</button>
+        </div>
+
+        <div id="subtab-overview" class="subtab-panel active">
+          <div class="overview-layout">
+            <div class="boxart-column">
+              <div class="boxart-frame">
+                <img id="boxart-img" class="hidden" alt="Box Art">
+                <div id="boxart-placeholder" class="boxart-placeholder">
+                  <span>VC★</span>
+                  <p>NO BOX ART</p>
+                  <button class="btn-secondary small" id="upload-boxart-shortcut">+ UPLOAD COVER</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="writeup-column">
+              <div class="section-head">
+                <h3>SYNOPSIS & DEV NOTES</h3>
+                <button id="edit-writeup-btn" class="btn-secondary small">✎ EDIT NOTES</button>
+              </div>
+              <p id="game-writeup" class="writeup-body"></p>
+
+              <div id="writeup-editor" class="writeup-editor hidden">
+                <textarea id="writeup-input" rows="7"></textarea>
+                <div class="editor-btns">
+                  <button id="cancel-writeup-btn" class="btn-secondary small">CANCEL</button>
+                  <button id="save-writeup-btn" class="btn-play small">SAVE NOTES</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="subtab-artwork" class="subtab-panel">
+          <p class="helper-note">Upload local .png or .jpg images from your PC. Stored offline in your launcher vault.</p>
+          <div class="card-box" style="margin-bottom: 16px;">
+  <h4>GAME UI ACCENT THEME</h4>
+  <div class="btn-cluster" id="theme-swatches">
+    <button class="btn-secondary small theme-opt" data-color="#fcaf17">🟡 STUDIO GOLD</button>
+    <button class="btn-secondary small theme-opt" data-color="#00d2ff">🔵 NEON CYAN</button>
+    <button class="btn-secondary small theme-opt" data-color="#ff2a55">🔴 HORROR CRIMSON</button>
+    <button class="btn-secondary small theme-opt" data-color="#40c057">🟢 MATRIX GREEN</button>
+    <button class="btn-secondary small theme-opt" data-color="#b197fc">🟣 CYBER VIOLET</button>
+  </div>
+</div>
+          <div class="artwork-grid">
+            <div class="art-card">
+              <h4>HERO BANNER / VIDEO (.MP4)</h4>
+              <p>Wide image or looping gameplay video clip.</p>
+              <button class="btn-secondary" data-artslot="heroBanner">📁 UPLOAD BANNER / MP4</button>
+              <button class="btn-ghost" data-clearart="heroBanner">Clear</button>
+            </div>
+            <div class="art-card">
+              <h4>TRANSPARENT LOGO (.PNG)</h4>
+              <p>Replaces plain text title on banner.</p>
+              <button class="btn-secondary" data-artslot="logoImage">📁 UPLOAD LOGO</button>
+              <button class="btn-ghost" data-clearart="logoImage">Clear</button>
+            </div>
+            <div class="art-card">
+              <h4>VERTICAL BOX ART (2:3)</h4>
+              <p>Poster displayed on the Overview tab.</p>
+              <button class="btn-secondary" data-artslot="boxArt">📁 UPLOAD BOX ART</button>
+              <button class="btn-ghost" data-clearart="boxArt">Clear</button>
+            </div>
+            <div class="art-card">
+              <h4>SIDEBAR ICON</h4>
+              <p>Square thumbnail in the game rail.</p>
+              <button class="btn-secondary" data-artslot="sidebarIcon">📁 UPLOAD ICON</button>
+              <button class="btn-ghost" data-clearart="sidebarIcon">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-launch" class="subtab-panel">
+          <div class="panel-stack">
+            <div class="card-box">
+              <h4>EXECUTABLE PATH (.EXE)</h4>
+              <div class="input-row">
+                <input type="text" id="cfg-exe" readonly placeholder="Select game .exe...">
+                <button id="cfg-browse-exe" class="btn-secondary">BROWSE</button>
+              </div>
+            </div>
+            <div class="card-box">
+              <h4>ENGINE & DISPLAY FLAGS</h4>
+              <label class="toggle-line">
+                <input type="checkbox" id="cfg-borderless">
+                <span><strong>Borderless Windowed</strong> (-windowed -borderless --windowed)</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" id="cfg-verbose">
+                <span><strong>Godot Verbose Debug Output</strong> (--verbose)</span>
+              </label>
+              <div style="margin-top: 10px;">
+                <label class="field-label">CUSTOM CLI ARGUMENTS</label>
+                <input type="text" id="cfg-args" placeholder="e.g. --resolution 1280x720">
+              </div>
+              <button id="save-launch-cfg" class="btn-play small" style="margin-top: 14px;">SAVE OPTIONS</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-files" class="subtab-panel">
+          <div class="panel-stack">
+            <div class="card-box">
+              <h4>LOCAL INSTALLATION SCAN</h4>
+              <button id="verify-files-btn" class="btn-secondary">🛡 VERIFY DIRECTORY SIZE</button>
+              <div id="verify-output" class="verify-box hidden"></div>
+              <div style="margin-top: 10px;">
+  <label class="field-label">OFFICIAL SHA-256 SIGNATURE (OPTIONAL)</label>
+  <input type="text" id="cfg-sha256" placeholder="Paste official SHA-256 hash or leave blank to auto-save baseline">
+</div>
+            </div>
+            <div class="card-box">
+              <h4>SAVE DATA DIRECTORY</h4>
+              <div class="input-row">
+                <input type="text" id="cfg-savepath" readonly placeholder="AppData\Roaming\Godot\app_userdata\...">
+                <button id="cfg-browse-save" class="btn-secondary">SELECT</button>
+                <button id="backup-now-btn" class="btn-play small">💾 BACKUP</button>
+              </div>
+            </div>
+            <div class="card-box danger-border">
+              <h4>MANAGE INSTALLATION</h4>
+              <div class="btn-cluster">
+                <button id="open-install-dir" class="btn-secondary">📂 OPEN FOLDER</button>
+                <button id="remove-from-list" class="btn-secondary">REMOVE FROM LIST</button>
+                <button id="uninstall-game-btn" class="btn-danger">🗑 UNINSTALL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+<div id="subtab-screenshots" class="subtab-panel">
+  <div class="section-head">
+    <h4>GAMEPLAY CAPTURES & DEV SHOWCASE</h4>
+    <button id="add-screenshot-btn" class="btn-play small">+ ADD SCREENSHOT</button>
+  </div>
+  <div id="screenshots-grid" class="screenshots-grid"></div>
+</div>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="page-discover" class="page-view">
+    <div class="full-page-container">
+      <div class="section-head">
+        <div>
+          <h2>DISCOVER: VICKY_CODES RELEASES & FREE HORROR GAMES</h2>
+          <p class="helper-note" id="discover-status">Pulls live free Windows horror games from itch.io and your GitHub catalog.json when online.</p>
+        </div>
+        <div class="rail-actions">
+          <button id="refresh-discover-btn" class="btn-secondary">↻ REFRESH FEED</button>
+          <button id="discover-zip-btn" class="btn-play small">📦 INSTALL DOWNLOADED .ZIP</button>
+        </div>
+      </div>
+      <div class="genre-bar">
+  <button class="genre-btn active" data-tag="horror">👻 HORROR</button>
+  <button class="genre-btn" data-tag="racing">🏎 RACING</button>
+  <button class="genre-btn" data-tag="platformer">👾 PLATFORMER</button>
+  <button class="genre-btn" data-tag="godot">🕹 GODOT ENGINE</button>
+</div>
+      <div id="discover-grid" class="discover-grid"></div>
+    </div>
+  </div>
+
+<div id="page-devlogs" class="page-view">
+  <div class="full-page-container">
+    <div class="section-head">
+      <div>
+        <h2>VICKY_CODES STUDIO BROADCAST & PATCH NOTES</h2>
+        <p class="helper-note" id="devlog-status">Live announcements & Godot build changelogs synced from Vicky_Codes.github.io</p>
+      </div>
+      <button id="refresh-devlogs-btn" class="btn-secondary">↻ SYNC BROADCAST</button>
+    </div>
+    <div id="devlog-feed" class="panel-stack" style="margin-top: 18px;"></div>
+  </div>
+</div>
+
+<div id="page-social" class="page-view">
+  <div class="social-layout">
+    <aside class="social-sidebar">
+      <div class="rail-top">
+        <span class="rail-label">OPERATIVES & FRIENDS</span>
+        <button id="switch-account-btn" class="mini-btn cyan" title="Switch Account to Test Multi-Window">⇄ SWITCH</button>
+      </div>
+      <div class="social-add-row">
+        <input type="text" id="add-friend-input" placeholder="Add handle (e.g. Player_2)">
+        <button id="add-friend-btn" class="mini-btn gold">+ ADD</button>
+      </div>
+      <div class="rail-label" style="padding: 10px 14px 4px;">FRIENDS LIST</div>
+      <ul id="friends-list" class="game-list" style="max-height: 220px;"></ul>
+      <div class="rail-label" style="padding: 10px 14px 4px;">ONLINE LOBBY RADAR</div>
+      <ul id="online-users-list" class="game-list"></ul>
+    </aside>
+
+    <section class="social-chat-stage">
+      <div class="chat-header">
+        <div>
+          <h3 id="chat-target-name">GLOBAL OPERATIVE CHANNEL</h3>
+          <span class="helper-note" id="chat-target-sub">Real-time encrypted relay // Open 2 launcher windows to test live chat</span>
+        </div>
+        <div class="rail-actions">
+         <button id="ping-invite-btn" class="btn-secondary small hidden">⚡ INVITE TO PLAY</button>
+          <button id="rename-friend-btn" class="btn-secondary small hidden">✎ SET NICKNAME</button>
+         <button id="remove-friend-btn" class="btn-danger small hidden" style="padding: 7px 12px; font-size: 10px;">✕ REMOVE FRIEND</button>
+          <button id="global-chat-btn" class="btn-secondary small">🌐 GLOBAL ROOM</button>
+        </div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Type a message and press Enter...">
+        <button id="send-chat-btn" class="btn-play small">SEND</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+  <div id="page-backups" class="page-view">
+    <div class="full-page-container">
+      <div class="section-head">
+        <div>
+          <h2>SAVE DATA BACKUPS</h2>
+          <p class="helper-note">Offline snapshots of your Godot and PC save folders.</p>
+        </div>
+        <button id="open-backups-folder" class="btn-secondary">📂 OPEN BACKUP FOLDER</button>
+      </div>
+      <div id="backups-table" class="backups-list"></div>
+    </div>
+  </div>
+
+  <div id="page-settings" class="page-view">
+    <div class="full-page-container">
+      <h2>VICKY_CODES LAUNCHER SETTINGS</h2>
+      <div class="panel-stack" style="margin-top: 20px;">
+        <div class="card-box">
+          <h4>OPERATIVE IDENTITY</h4>
+          <label class="field-label">HANDLE USERNAME</label>
+          <input type="text" id="set-username" placeholder="Vicky_Codes">
+          <label class="field-label" style="margin-top: 10px;">PORTFOLIO / CATALOG URL</label>
+          <input type="text" id="set-siteurl" placeholder="https://github.io">
+          <div style="margin-top: 12px;">
+            <button id="set-avatar-btn" class="btn-secondary">🖼 UPLOAD AVATAR</button>
+            <button id="set-ambient-video-btn" class="btn-secondary">🎬 SET ONLINE BACKGROUND VIDEO (.MP4)</button>
+                                <button id="clear-ambient-video-btn" class="btn-ghost">Use Built-in Live Animation</button>
+          </div>
+        </div>
+                <div class="card-box">
+          <h4>OPERATIVE ID CARD & WEBSITE SYNC</h4>
+          <p class="helper-note">Generate a shareable PNG badge of your Rank, XP, and Hours Played, or copy your Sync Token for Vicky_Codes.github.io.</p>
+          <div class="btn-cluster">
+            <button id="export-card-btn" class="btn-play small">🪪 EXPORT OPERATIVE CARD (.PNG)</button>
+            <button id="copy-sync-btn" class="btn-secondary">🔗 COPY WEB SYNC TOKEN</button>
+          </div>
+          <canvas id="id-card-canvas" width="720" height="320" class="hidden"></canvas>
+        </div>
+
+        <div class="card-box">
+          <h4>LAUNCHER BEHAVIOR</h4>
+          <label class="toggle-line">
+            <input type="checkbox" id="set-minimize">
+            <span>Minimize launcher when a game launches</span>
+          </label>
+          <label class="toggle-line">
+            <input type="checkbox" id="set-autobackup">
+            <span>Auto-backup save folder on game exit</span>
+          </label>
+          <button id="save-global-settings" class="btn-play small" style="margin-top: 14px;">SAVE SETTINGS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <h3>ADD GAME TO LIBRARY</h3>
+      <input type="text" id="new-title" placeholder="Game Title">
+      <div class="input-row">
+        <input type="text" id="new-dev" placeholder="Developer (e.g. Vicky_Codes)">
+        <input type="text" id="new-year" placeholder="Year" style="width: 110px;">
+      </div>
+      <div class="input-row">
+        <input type="text" id="new-exe" readonly placeholder="Select Game .exe">
+        <button id="new-browse-exe" class="btn-secondary">BROWSE</button>
+      </div>
+      <textarea id="new-writeup" rows="4" placeholder="Game description..."></textarea>
+      <div class="modal-footer">
+        <button id="close-add-modal" class="btn-secondary">CANCEL</button>
+        <button id="confirm-add-game" class="btn-play small">ADD GAME</button>
+      </div>
+    </div>
+  </div>
+<div id="auth-gate-modal" class="modal-backdrop hidden">
+  <div class="modal-dialog" style="width: 440px; text-align: center;">
+    <div class="vc-emblem" style="display:inline-block; margin: 0 auto 8px; font-size: 20px; padding: 6px 14px;">VC★</div>
+    <h3>VICKY_CODES SOCIAL CLUB</h3>
+    <p class="helper-note">Sign in via your Vicky_Codes website profile to sync XP, see online operatives, and chat live—or launch offline.</p>
+    <input type="text" id="quick-local-handle" placeholder="Quick Handle (for testing 2 windows, e.g. Player_2)">
+    <button id="gate-quick-login-btn" class="btn-play small">⚡ INSTANT OPERATIVE LOGIN</button>
+    <button id="gate-web-login-btn" class="btn-secondary">🌐 SIGN IN VIA VICKY_CODES WEBSITE</button>
+    <button id="gate-offline-btn" class="btn-ghost" style="margin-top: 4px;">Continue in Offline Mode</button>
+  </div>
+</div>
+
+<div id="nickname-modal" class="modal-backdrop hidden">
+  <div class="modal-dialog" style="width: 380px;">
+    <h3>SET FRIEND NICKNAME</h3>
+    <p class="helper-note" id="nickname-target-label">Assign a custom local alias:</p>
+    <input type="text" id="nickname-input" placeholder="Enter nickname (or leave blank to reset)">
+    <div class="modal-footer">
+      <button id="cancel-nickname-btn" class="btn-secondary">CANCEL</button>
+      <button id="save-nickname-btn" class="btn-play small">SAVE NICKNAME</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="renderer.js"></script>
+</body>
+</html>
