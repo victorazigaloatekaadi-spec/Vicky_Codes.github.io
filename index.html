@@ -549,7 +549,7 @@
                Keep the Releases URL below, or paste the direct .zip/.exe
                download link once you publish your GitHub Release.
                ============================================================ -->
-          <a href="https://github.com/victorazigaloatekaadi-spec/Vicky_Codes.github.io/releases/download/v1.0.0/VickyCodesLauncher-v1.0-PC.zip" target="_blank" rel="noopener" class="btn btn-green">
+          <a href="https://github.com/Victorazigaloatekaadi-spec/Vicky_Codes.github.io/releases" target="_blank" rel="noopener" class="btn btn-green">
             Download VickyCodesLauncher
           </a>
         </div>
@@ -650,6 +650,62 @@
       </div>
     </section>
 
+   <!-- DESKTOP LAUNCHER SYNC UPLINK -->
+<section id="launcher-sync-section" style="max-width: 820px; margin: 28px auto; padding: 20px 24px; background: rgba(15, 18, 25, 0.85); border: 1px solid rgba(0, 210, 255, 0.35); border-left: 4px solid #00d2ff; border-radius: 6px; font-family: inherit;">
+  <div style="font-size: 11px; font-weight: 800; color: #00d2ff; letter-spacing: 1.5px; margin-bottom: 10px;">DESKTOP LAUNCHER SYNC UPLINK</div>
+  <p style="font-size: 13px; color: #8e98ad; margin-bottom: 12px;">Paste your <code>VC-SYNC-...</code> token from <strong>VickyCodesLauncher &rarr; Settings</strong> to sync your desktop XP, or authorize your PC launcher directly.</p>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+    <input id="web-sync-input" type="text" placeholder="Paste VC-SYNC-... token here" style="flex: 1; min-width: 220px; background: #090b10; border: 1px solid #232a3b; color: #fff; padding: 10px 14px; border-radius: 4px; font-size: 13px;">
+    <button id="web-sync-apply" type="button" style="background: #fcaf17; color: #000; border: none; padding: 10px 18px; font-weight: 800; border-radius: 4px; cursor: pointer; font-size: 12px;">SYNC DESKTOP XP</button>
+    <button id="web-auth-launcher-btn" type="button" style="background: #00d2ff; color: #000; border: none; padding: 10px 18px; font-weight: 800; border-radius: 4px; cursor: pointer; font-size: 12px;">AUTHORIZE PC LAUNCHER</button>
+  </div>
+  <div id="web-sync-msg" style="font-size: 12px; color: #40c057; margin-top: 8px;"></div>
+</section>
+
+<script>
+(function() {
+  const applyBtn = document.getElementById('web-sync-apply');
+  const authBtn = document.getElementById('web-auth-launcher-btn');
+  const msg = document.getElementById('web-sync-msg');
+
+  if (applyBtn) {
+    applyBtn.onclick = function() {
+      const raw = document.getElementById('web-sync-input').value.trim();
+      if (!raw.startsWith('VC-SYNC-')) {
+        msg.style.color = '#ff8787';
+        msg.textContent = 'Invalid token. Open VickyCodesLauncher -> Settings -> Copy Web Sync Token.';
+        return;
+      }
+      try {
+        const decoded = JSON.parse(atob(raw.replace('VC-SYNC-', '')));
+        localStorage.setItem('vc_operative_handle', decoded.handle || 'Vicky_Codes');
+        localStorage.setItem('vc_xp', String(decoded.xp || 0));
+        if (decoded.rank) localStorage.setItem('vc_role', decoded.rank);
+        msg.style.color = '#40c057';
+        msg.textContent = 'Synced ' + decoded.handle + ' (' + decoded.xp + ' XP // ' + decoded.rank + ')! Refreshing...';
+        setTimeout(function() { location.reload(); }, 900);
+      } catch (_) {
+        msg.style.color = '#ff8787';
+        msg.textContent = 'Could not decode token. Make sure you copied the entire string.';
+      }
+    };
+  }
+
+  if (authBtn) {
+    authBtn.onclick = function() {
+      const handle = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || 'Vicky_Codes';
+      const payload = encodeURIComponent(JSON.stringify({
+        username: handle,
+        xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
+        role: localStorage.getItem('vc_role') || 'FUO Operative'
+      }));
+      window.location.href = 'vickycodes-auth://callback?data=' + payload;
+    };
+  }
+})();
+</script>
+
+
     <!-- Direct Contact & WhatsApp -->
     <section id="contact">
       <h2>// Direct Message &amp; WhatsApp Uplink</h2>
@@ -669,16 +725,6 @@
     </section>
   </main>
 
-  <div id="vc-desktop-sync-box" style="max-width:720px;margin:20px auto;padding:16px;background:rgba(0,210,255,0.06);border:1px solid rgba(0,210,255,0.35);border-radius:6px;font-family:inherit;">
-  <div style="font-size:11px;font-weight:800;color:#00d2ff;letter-spacing:1.2px;margin-bottom:8px;">DESKTOP LAUNCHER SYNC UPLINK</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <input id="web-sync-input" type="text" placeholder="Paste VC-SYNC-... token from PC Launcher" style="flex:1;min-width:220px;background:#090b10;border:1px solid #232a3b;color:#fff;padding:9px 12px;border-radius:4px;font-size:12px;">
-    <button id="web-sync-apply" type="button" style="background:#fcaf17;color:#000;border:none;padding:9px 16px;font-weight:800;border-radius:4px;cursor:pointer;font-size:12px;">SYNC DESKTOP XP</button>
-    <button id="web-auth-launcher-btn" type="button" style="background:#00d2ff;color:#000;border:none;padding:9px 16px;font-weight:800;border-radius:4px;cursor:pointer;font-size:12px;">AUTHORIZE PC LAUNCHER</button>
-  </div>
-  <div id="web-sync-msg" style="font-size:11px;color:#40c057;margin-top:8px;"></div>
-</div>
-  
   <footer>
     &copy; 2026 Vicky_Codes | Federal University Otuoke — Computer Science &amp; Informatics
     | <a href="terms.html" style="color: #00ff88; text-decoration: none;">Terms &amp; Conditions</a>
@@ -822,48 +868,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderPortal);
-    
-(function() {
-  const applyBtn = document.getElementById('web-sync-apply');
-  const authBtn = document.getElementById('web-auth-launcher-btn');
-  const msg = document.getElementById('web-sync-msg');
-
-  if (applyBtn) {
-    applyBtn.onclick = function() {
-      const raw = document.getElementById('web-sync-input').value.trim();
-      if (!raw.startsWith('VC-SYNC-')) {
-        msg.style.color = '#ff8787';
-        msg.textContent = 'Invalid token. Copy your token from VickyCodesLauncher -> Settings.';
-        return;
-      }
-      try {
-        const decoded = JSON.parse(atob(raw.replace('VC-SYNC-', '')));
-        localStorage.setItem('vc_operative_handle', decoded.handle || 'Vicky_Codes');
-        localStorage.setItem('vc_xp', String(decoded.xp || 0));
-        if (decoded.rank) localStorage.setItem('vc_role', decoded.rank);
-        msg.style.color = '#40c057';
-        msg.textContent = 'Synced ' + decoded.handle + ' (' + decoded.xp + ' XP // ' + decoded.rank + ')! Reloading...';
-        setTimeout(function() { location.reload(); }, 900);
-      } catch (_) {
-        msg.style.color = '#ff8787';
-        msg.textContent = 'Corrupted sync token.';
-      }
-    };
-  }
-
-  if (authBtn) {
-    authBtn.onclick = function() {
-      const handle = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || 'Vicky_Codes';
-      const payload = encodeURIComponent(JSON.stringify({
-        username: handle,
-        xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
-        role: localStorage.getItem('vc_role') || 'FUO Operative'
-      }));
-      window.location.href = 'vickycodes-auth://callback?data=' + payload;
-    };
-  }
-})();
-    
   </script>
 </body>
 </html>
