@@ -16,6 +16,7 @@
         <button class="top-nav-btn" data-page="discover">DISCOVER & HORROR</button>
         <button class="top-nav-btn" data-page="devlogs">DEVLOGS</button>
         <button class="top-nav-btn" data-page="social">SOCIAL <span id="online-count-badge" class="social-pill">0</span></button>
+        <button class="top-nav-btn xmas-nav-glow" data-page="winterfest">🎄 WINTER FEST</button>
         <button class="top-nav-btn" data-page="backups">SAVE BACKUPS</button>
         <button class="top-nav-btn" data-page="settings">SETTINGS</button>
       </nav>
@@ -305,6 +306,7 @@
         </div>
         <div class="rail-actions">
          <button id="ping-invite-btn" class="btn-secondary small hidden">⚡ INVITE TO PLAY</button>
+          <button id="throw-snowball-btn" class="btn-secondary small hidden" style="border-color:#00d2ff;color:#00d2ff;">❄ THROW SNOWBALL</button>
           <button id="rename-friend-btn" class="btn-secondary small hidden">✎ SET NICKNAME</button>
          <button id="remove-friend-btn" class="btn-danger small hidden" style="padding: 7px 12px; font-size: 10px;">✕ REMOVE FRIEND</button>
           <button id="global-chat-btn" class="btn-secondary small">🌐 GLOBAL ROOM</button>
@@ -316,6 +318,46 @@
         <button id="send-chat-btn" class="btn-play small">SEND</button>
       </div>
     </section>
+  </div>
+</div>
+
+  <div id="page-winterfest" class="page-view">
+  <div class="full-page-container">
+    <div class="winter-hero-banner">
+      <div>
+        <span class="studio-pill" style="color:#fcaf17;">LIMITED HOLIDAY EVENT // DEC 2026</span>
+        <h2 style="font-size:28px;font-weight:900;margin:6px 0;">VICKY_CODES WINTER FEST 2026</h2>
+        <p class="helper-note" style="margin:0;">Claim your daily Christmas XP crate, pilot Santa's Sleigh Run, and throw snowballs in Social Club!</p>
+      </div>
+      <div class="btn-cluster">
+        <button id="claim-xmas-crate-btn" class="btn-play small">🎁 CLAIM DAILY GIFT (+150 XP)</button>
+        <button id="xmas-music-btn" class="btn-secondary small">🎹 PLAY HOLIDAY PIANO</button>
+      </div>
+    </div>
+
+    <div class="winter-grid">
+      <div class="card-box">
+        <div class="section-head">
+          <h4>🛷 ARCADE MINI-GAME: SANTA'S SLEIGH RUN</h4>
+          <span class="xp-pill" id="sleigh-best-score">BEST: 0</span>
+        </div>
+        <p class="helper-note">Press <strong>SPACE</strong> or <strong>CLICK</strong> inside the sky to fly up, collect 🎁 gifts (+10), and dodge ⛈ storm clouds!</p>
+        <canvas id="sleigh-game-canvas" width="540" height="230" style="width:100%;background:linear-gradient(180deg,#040b1a,#0d2137);border:1px solid #fcaf17;border-radius:4px;cursor:pointer;"></canvas>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+          <button id="start-sleigh-game-btn" class="btn-play small">▶ LAUNCH SLEIGH RUN</button>
+          <span id="sleigh-live-score" style="font-weight:900;color:#fcaf17;font-size:13px;">SCORE: 0</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h4>🎅 HOLIDAY OPERATIVE PERKS & STATUS</h4>
+        <div id="crate-status-box" class="verify-box" style="margin-bottom:14px;">
+          Status: <strong>Holiday Crate Ready to Open!</strong>
+        </div>
+        <p class="helper-note">• <strong>Snowball Fight Unlocked:</strong> Open <strong>SOCIAL</strong>, select any friend, and click <strong>❄ THROW SNOWBALL</strong> to hit their screen with a live frost splatter!</p>
+        <p class="helper-note">• <strong>Holiday Rank Badge:</strong> Claiming your gift unlocks the limited <strong>SANTA'S CODER</strong> festive tag on your profile.</p>
+      </div>
+    </div>
   </div>
 </div>
 
