@@ -1288,6 +1288,83 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
 
   setTimeout(launchSantaSleigh, 3000);
   setInterval(launchSantaSleigh, 32000);
+
+  // --- 5. SOFT ELECTRIC PIANO "JINGLE BELLS" MELODY (WEB AUDIO API) ---
+let xmasMuted = false;
+
+function playJingleBellsPiano() {
+  if (xmasMuted) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+
+    // Note frequencies (Hz) for warm music-box / Rhodes piano tone
+    const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33, F5 = 698.46;
+
+    // [Frequency, StartTime (sec), Duration (sec)]
+    const melody = [
+      [E5, 0.00, 0.22], [E5, 0.26, 0.22], [E5, 0.52, 0.45],
+      [E5, 1.04, 0.22], [E5, 1.30, 0.22], [E5, 1.56, 0.45],
+      [E5, 2.08, 0.22], [G5, 2.34, 0.22], [C5, 2.60, 0.30], [D5, 2.94, 0.16], [E5, 3.14, 0.75],
+      [F5, 4.00, 0.22], [F5, 4.26, 0.22], [F5, 4.52, 0.32], [F5, 4.86, 0.16],
+      [F5, 5.06, 0.22], [E5, 5.32, 0.22], [E5, 5.58, 0.22], [E5, 5.82, 0.14], [E5, 5.98, 0.14],
+      [E5, 6.16, 0.22], [D5, 6.42, 0.22], [D5, 6.68, 0.22], [E5, 6.94, 0.22], [D5, 7.20, 0.42], [G5, 7.68, 0.55]
+    ];
+
+    melody.forEach(function(note) {
+      const freq = note[0];
+      const start = ctx.currentTime + note[1];
+      const dur = note[2];
+
+      // Main warm piano tone + soft octave shimmer
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'triangle';
+      osc2.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, start);
+      osc2.frequency.setValueAtTime(freq * 2, start); // Soft music-box overtone
+
+      // Gentle piano key attack and smooth decay
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.065, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + dur + 0.35);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(start);
+      osc2.start(start);
+      osc1.stop(start + dur + 0.4);
+      osc2.stop(start + dur + 0.4);
+    });
+  } catch (_) {}
+}
+
+// Add a compact "🔔 JINGLE" replay/mute toggle button in the top ticker
+const tickerBar = document.getElementById('studio-ticker');
+if (tickerBar && !document.getElementById('xmas-music-btn')) {
+  const musicBtn = document.createElement('button');
+  musicBtn.id = 'xmas-music-btn';
+  musicBtn.className = 'mini-btn gold';
+  musicBtn.style.cssText = 'padding: 2px 8px; font-size: 9px; margin-left: 8px;';
+  musicBtn.textContent = '🔔 PLAY JINGLE';
+  musicBtn.onclick = function() {
+    playJingleBellsPiano();
+    showToast('🎹 Playing Jingle Bells (Holiday Chime)');
+  };
+  tickerBar.appendChild(musicBtn);
+}
+
+// Play once automatically on launch (or on first click if Chromium autoplay policy waits for interaction)
+setTimeout(playJingleBellsPiano, 1200);
+document.addEventListener('click', function firstClickChime() {
+  playJingleBellsPiano();
+  document.removeEventListener('click', firstClickChime);
+}, { once: true });
+
 })();
 
 
