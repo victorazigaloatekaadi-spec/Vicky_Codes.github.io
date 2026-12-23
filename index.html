@@ -812,16 +812,80 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderPortal);
+    
+(function() {
+  // 1. Place Desktop XP Sync Uplink right after your "Terminate Session" button (never inside main/mini-game)
+  const allButtons = Array.from(document.querySelectorAll('button'));
+  const termBtn = allButtons.find(b => b.textContent && b.textContent.includes('Terminate Session'));
+  const targetParent = termBtn ? termBtn.parentElement : null;
 
-    (function() {
+  if (targetParent && !document.getElementById('web-sync-input')) {
+    const syncBox = document.createElement('div');
+    syncBox.style.cssText = 'margin-top:16px;padding:14px;background:rgba(0,210,255,0.06);border:1px solid rgba(0,210,255,0.3);border-radius:6px;';
+    syncBox.innerHTML = `
+      <div style="font-size:11px;font-weight:800;color:#00d2ff;letter-spacing:1px;margin-bottom:8px;">DESKTOP LAUNCHER SYNC UPLINK</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="web-sync-input" type="text" placeholder="Paste VC-SYNC-... token from PC Launcher" style="flex:1;min-width:200px;background:#090b10;border:1px solid #232a3b;color:#fff;padding:8px 12px;border-radius:4px;font-size:12px;">
+        <button id="web-sync-apply" type="button" style="background:#fcaf17;color:#000;border:none;padding:8px 16px;font-weight:800;border-radius:4px;cursor:pointer;font-size:12px;">SYNC DESKTOP XP</button>
+      </div>
+      <div id="web-sync-msg" style="font-size:11px;color:#40c057;margin-top:6px;"></div>
+    `;
+    targetParent.insertAdjacentElement('afterend', syncBox);
+
+    document.getElementById('web-sync-apply').onclick = function() {
+      const raw = document.getElementById('web-sync-input').value.trim();
+      const msg = document.getElementById('web-sync-msg');
+      if (!raw.startsWith('VC-SYNC-')) {
+        msg.style.color = '#ff8787';
+        msg.textContent = 'Invalid token. Copy your token from VickyCodesLauncher -> Settings.';
+        return;
+      }
+      try {
+        const decoded = JSON.parse(atob(raw.replace('VC-SYNC-', '')));
+        localStorage.setItem('vc_operative_handle', decoded.handle || 'Vicky_Codes');
+        localStorage.setItem('vc_xp', String(decoded.xp || 0));
+        if (decoded.rank) localStorage.setItem('vc_role', decoded.rank);
+        msg.style.color = '#40c057';
+        msg.textContent = 'Synced ' + decoded.handle + ' (' + decoded.xp + ' XP // ' + decoded.rank + ')! Reloading...';
+        setTimeout(function() { location.reload(); }, 900);
+      } catch (_) {
+        msg.style.color = '#ff8787';
+        msg.textContent = 'Corrupted sync token.';
+      }
+    };
+  }
+
+  // 2. Desktop Launcher Auth Banner (Only when opened via ?launcher_auth=1)
   if (new URLSearchParams(window.location.search).get('launcher_auth') !== '1') return;
-  const handle = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || 'Vicky_Codes';
-  const payload = encodeURIComponent(JSON.stringify({
-    username: handle,
-    xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
-    role: 'FUO Operative'
-  }));
-  window.location.href = 'vickycodes-auth://callback?data=' + payload;
+  if (document.getElementById('vc-auth-send')) return;
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#090b10;border-bottom:2px solid #00d2ff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,sans-serif;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.85);';
+  bar.innerHTML = `
+    <div>
+      <strong style="color:#fcaf17;letter-spacing:1px;">VICKY_CODES DESKTOP LAUNCHER // LINK REQUEST</strong>
+      <div style="font-size:12px;color:#8e98ad;">Enter or confirm your handle to authorize your PC Launcher.</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <input id="vc-quick-handle" type="text" placeholder="Operative Handle" style="background:#141822;border:1px solid #00d2ff;color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;">
+      <button id="vc-auth-send" type="button" style="background:#fcaf17;color:#000;border:none;padding:9px 18px;font-weight:900;border-radius:4px;cursor:pointer;">AUTHORIZE LAUNCHER</button>
+    </div>
+  `;
+  document.body.appendChild(bar);
+
+  const savedUser = localStorage.getItem('vc_operative_handle') || '';
+  if (savedUser) document.getElementById('vc-quick-handle').value = savedUser;
+
+  document.getElementById('vc-auth-send').onclick = function() {
+    const handle = document.getElementById('vc-quick-handle').value.trim() || savedUser || 'Vicky_Codes';
+    localStorage.setItem('vc_operative_handle', handle);
+    const payload = encodeURIComponent(JSON.stringify({
+      username: handle,
+      xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
+      role: localStorage.getItem('vc_role') || 'FUO Operative'
+    }));
+    window.location.href = 'vickycodes-auth://callback?data=' + payload;
+  };
 })();
     
   </script>
