@@ -1230,27 +1230,53 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
   }
 };
 
-// --- CHRISTMAS 2026 HOLIDAY EVENT PATCH ---
-(function initChristmasEvent() {
+// --- CHRISTMAS 2026 DELUXE HOLIDAY PATCH (SOCKS, FLYING SANTA & BRIGHT SNOW) ---
+(function initChristmasDeluxe() {
   const ticker = document.getElementById('ticker-text');
   if (ticker) {
     ticker.innerHTML = '🎄 <strong style="color:#fcaf17;">MERRY CHRISTMAS 2026 FROM VICKY_CODES!</strong> // HOLIDAY EDITION ACTIVE // HAPPY GAMING FROM FUO!';
   }
 
-  // Lightweight low-CPU snowfall (spawns 1 flake every 650ms, auto-cleans)
+  // 1. Add Swaying Hanging Stockings & Bells along the top stage
+  if (!document.getElementById('xmas-garland-bar')) {
+    const garland = document.createElement('div');
+    garland.id = 'xmas-garland-bar';
+    garland.className = 'xmas-garland';
+    const items = ['🧦', '🔔', '🎁', '🧦', '🎄', '🧦', '🔔', '🧦'];
+    garland.innerHTML = items.map(function(icon) {
+      return '<span class="xmas-sock">' + icon + '</span>';
+    }).join('');
+    document.body.appendChild(garland);
+  }
+
+  // 2. Bright, Glowing Snowflakes (spawns every 320ms, auto-cleans)
   setInterval(function() {
     if (document.hidden) return;
     const flake = document.createElement('div');
     flake.className = 'xmas-snowflake';
-    flake.textContent = Math.random() > 0.5 ? '❄' : '✦';
+    flake.textContent = Math.random() > 0.35 ? '❄' : '❅';
     flake.style.left = Math.random() * 100 + 'vw';
-    flake.style.fontSize = (10 + Math.random() * 8) + 'px';
-    const duration = 5 + Math.random() * 4;
+    flake.style.fontSize = (14 + Math.random() * 12) + 'px';
+    const duration = 4.5 + Math.random() * 3.5;
     flake.style.animationDuration = duration + 's';
     document.body.appendChild(flake);
     setTimeout(function() { flake.remove(); }, duration * 1000);
-  }, 650);
+  }, 320);
+
+  // 3. Flying Santa & Reindeer Sleigh across the sky every 16 seconds
+  function launchSantaSleigh() {
+    if (document.hidden) return;
+    const sleigh = document.createElement('div');
+    sleigh.className = 'xmas-sleigh';
+    sleigh.textContent = '✨🛷🎅🦌🦌🦌  HO! HO! HO!';
+    document.body.appendChild(sleigh);
+    setTimeout(function() { sleigh.remove(); }, 11500);
+  }
+
+  setTimeout(launchSantaSleigh, 2500);
+  setInterval(launchSantaSleigh, 16000);
 })();
+
 
 
 init().then(function() {
