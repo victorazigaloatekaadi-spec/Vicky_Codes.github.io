@@ -812,6 +812,17 @@
     }
 
     window.addEventListener('DOMContentLoaded', renderPortal);
+
+    (function() {
+  if (new URLSearchParams(window.location.search).get('launcher_auth') !== '1') return;
+  const handle = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || 'Vicky_Codes';
+  const payload = encodeURIComponent(JSON.stringify({
+    username: handle,
+    xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
+    role: 'FUO Operative'
+  }));
+  window.location.href = 'vickycodes-auth://callback?data=' + payload;
+})();
     
   </script>
 </body>
