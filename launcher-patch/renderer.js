@@ -1692,21 +1692,23 @@ location.reload();
 }, 25000);
 })();
 
-// --- LIVE IN-SESSION HOT-PATCH WATCHER (UPDATES WHILE LAUNCHER IS OPEN) ---
+// --- LIVE IN-SESSION HOT-PATCH WATCHER (NO RELOAD LOOP) ---
 (function initLiveUpdateWatcher() {
-  let currentLoadedVer = '1.1.2-winter-orchestra';
+  const DEFAULT_VER = '1.1.6-no-loop';
 
   setInterval(async function() {
     if (!navigator.onLine || document.hidden) return;
     try {
-      const updateUrl = 'https://vickycodesdev.' + 'github.io/update.json?t=' + Date.now();
+      const updateUrl = 'https://victorazigaloatekaadi-spec.' + 'github.io/Vicky_Codes.github.io/update.json?t=' + Date.now();
       const res = await fetch(updateUrl);
       if (!res.ok) return;
       const manifest = await res.json();
 
-      if (manifest && manifest.uiVersion && manifest.uiVersion !== currentLoadedVer) {
-        currentLoadedVer = manifest.uiVersion;
-        showToast('⚡ Live Studio Update (' + manifest.uiVersion + ') detected! Refreshing...');
+      const savedVer = localStorage.getItem('vc_live_ui_ver') || DEFAULT_VER;
+
+      if (manifest && manifest.uiVersion && manifest.uiVersion !== savedVer) {
+        localStorage.setItem('vc_live_ui_ver', manifest.uiVersion);
+        showToast('⚡ Live Studio Update (' + manifest.uiVersion + ') applied!');
 
         if (manifest.files && manifest.files['style.css']) {
           const cssRes = await fetch(manifest.files['style.css'] + '?t=' + Date.now());
@@ -1722,11 +1724,12 @@ location.reload();
 
         setTimeout(function() {
           location.reload();
-        }, 1800);
+        }, 1500);
       }
     } catch (_) {}
   }, 25000);
 })();
+
 
 
 
