@@ -419,121 +419,92 @@ body.online-mode .btn-play {
   background: rgba(252, 175, 23, 0.12);
 }
 
-/* === VICKY_CODES WINTER WONDERLAND 2026 THEME === */
-
-/* 1. Festive Crimson, Gold & Frosty Pine UI Accents */
+/* === VICKY_CODES WINTER FEST 2026 AAA OVERHAUL === */
 :root {
   --accent: #fcaf17 !important;
   --cyan: #ff3b5c !important;
 }
 
 .master-header {
-  background: linear-gradient(90deg, #071210, #160a12, #071210) !important;
-  border-bottom: 2px solid rgba(252, 175, 23, 0.45) !important;
+  background: linear-gradient(90deg, #071318, #1c0b14, #071318) !important;
+  border-bottom: 2px solid rgba(252, 175, 23, 0.5) !important;
 }
 
-.game-rail {
-  background: linear-gradient(180deg, #0b1418 0%, #090b10 100%) !important;
-  border-right: 1px solid rgba(255, 59, 92, 0.25) !important;
+.xmas-nav-glow {
+  color: #fcaf17 !important;
+  text-shadow: 0 0 10px rgba(252, 175, 23, 0.6);
 }
 
-.card-box, .discover-card, .art-card, .devlog-card {
-  border-top: 2px solid rgba(255, 255, 255, 0.25) !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-/* 2. Twinkling Christmas Fairy Lights along the Top Header */
-.xmas-lights-bar {
-  position: fixed;
-  top: 46px;
-  left: 0;
-  right: 0;
-  height: 14px;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
-  z-index: 955;
-}
-
-.xmas-bulb {
-  width: 8px;
-  height: 11px;
-  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-  animation: bulbTwinkle 1.8s infinite alternate ease-in-out;
-}
-.xmas-bulb:nth-child(4n+1) { background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; animation-delay: 0s; }
-.xmas-bulb:nth-child(4n+2) { background: #fcaf17; box-shadow: 0 0 10px #fcaf17; animation-delay: 0.45s; }
-.xmas-bulb:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; animation-delay: 0.9s; }
-.xmas-bulb:nth-child(4n+4) { background: #00d2ff; box-shadow: 0 0 10px #00d2ff; animation-delay: 1.35s; }
-
-@keyframes bulbTwinkle {
-  0% { opacity: 0.35; transform: scale(0.88); }
-  100% { opacity: 1; transform: scale(1.12); }
-}
-
-/* 3. Gently Swaying Stockings & Ornaments */
-.xmas-garland {
-  position: fixed;
-  top: 58px;
-  left: 295px;
-  right: 28px;
+.winter-hero-banner {
+  background: linear-gradient(135deg, rgba(217, 38, 56, 0.22), rgba(12, 24, 38, 0.92), rgba(252, 175, 23, 0.18));
+  border: 1px solid rgba(252, 175, 23, 0.45);
+  border-left: 5px solid #fcaf17;
+  padding: 24px 28px;
+  border-radius: 6px;
   display: flex;
   justify-content: space-between;
-  pointer-events: none;
-  z-index: 940;
-  font-size: 21px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
 }
 
-.xmas-sock {
-  display: inline-block;
-  transform-origin: top center;
-  animation: sockSway 4s ease-in-out infinite alternate;
-}
-.xmas-sock:nth-child(even) { animation-delay: 1.5s; }
-
-@keyframes sockSway {
-  from { transform: rotate(-6deg); }
-  to { transform: rotate(6deg); }
+.winter-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
 }
 
-/* 4. Slow, Graceful Santa Sleigh Glide (24 seconds across screen) */
-.xmas-sleigh {
+/* Twinkling Fairy Lights */
+.xmas-lights-bar {
+  position: fixed; top: 46px; left: 0; right: 0; height: 12px;
+  display: flex; justify-content: space-around; pointer-events: none; z-index: 955;
+}
+.xmas-bulb {
+  width: 8px; height: 10px; border-radius: 50%;
+  animation: bulbTwinkle 1.6s infinite alternate ease-in-out;
+}
+.xmas-bulb:nth-child(4n+1) { background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; }
+.xmas-bulb:nth-child(4n+2) { background: #fcaf17; box-shadow: 0 0 10px #fcaf17; animation-delay: 0.4s; }
+.xmas-bulb:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; animation-delay: 0.8s; }
+.xmas-bulb:nth-child(4n+4) { background: #00d2ff; box-shadow: 0 0 10px #00d2ff; animation-delay: 1.2s; }
+
+@keyframes bulbTwinkle {
+  0% { opacity: 0.3; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Snowball Splatter Impact Effect */
+.snowball-splat {
   position: fixed;
-  top: 96px;
-  left: -380px;
-  font-size: 22px;
-  font-weight: 800;
-  color: #fcaf17;
-  text-shadow: 0 0 14px rgba(252, 175, 23, 0.75), 0 4px 10px #000;
-  white-space: nowrap;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, #ffffff 30%, rgba(220, 245, 255, 0.85) 55%, transparent 72%);
+  border-radius: 50%;
   pointer-events: none;
-  z-index: 960;
-  opacity: 0.92;
-  animation: santaGlide 24s ease-in-out forwards;
+  z-index: 9999;
+  animation: splatFade 2.6s ease-out forwards;
 }
 
-@keyframes santaGlide {
-  0%   { transform: translateX(0) translateY(0); }
-  25%  { transform: translateX(calc(25vw + 110px)) translateY(-10px); }
-  50%  { transform: translateX(calc(50vw + 220px)) translateY(6px); }
-  75%  { transform: translateX(calc(75vw + 330px)) translateY(-8px); }
-  100% { transform: translateX(calc(100vw + 460px)) translateY(0); }
+@keyframes splatFade {
+  0% { transform: scale(0.2); opacity: 1; }
+  15% { transform: scale(1.15); opacity: 0.95; }
+  100% { transform: scale(1.3) translateY(35px); opacity: 0; }
 }
 
-/* 5. Soft, Peaceful Falling Snowflakes (No screen overflow) */
-.xmas-snowflake {
-  position: fixed;
-  top: -16px;
-  color: #ffffff;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-  pointer-events: none;
-  z-index: 930;
-  animation: xmasSnowDrift linear forwards;
+.shake-hit {
+  animation: windowShake 0.35s ease-in-out;
 }
 
-@keyframes xmasSnowDrift {
-  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.85; }
-  50%  { transform: translateY(48vh) translateX(14px) rotate(180deg); opacity: 0.75; }
-  100% { transform: translateY(96vh) translateX(-10px) rotate(360deg); opacity: 0; }
+@keyframes windowShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
 }
+
+#xmas-vector-canvas {
+  position: fixed; top: 48px; left: 0; width: 100vw; height: calc(100vh - 48px);
+  pointer-events: none; z-index: 900;
+}
+
