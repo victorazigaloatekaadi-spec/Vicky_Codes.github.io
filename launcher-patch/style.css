@@ -419,25 +419,3 @@ body.online-mode .btn-play {
   background: rgba(252, 175, 23, 0.12);
 }
 
-/* Christmas 2026 Holiday Theme Add-on */
-.xmas-snowflake {
-  position: fixed;
-  top: -12px;
-  color: #ffffff;
-  font-size: 12px;
-  pointer-events: none;
-  z-index: 900;
-  opacity: 0.75;
-  animation: xmasFall linear forwards;
-}
-
-@keyframes xmasFall {
-  to {
-    transform: translateY(105vh) rotate(360deg);
-    opacity: 0.15;
-  }
-}
-
-.master-header {
-  border-bottom: 1px solid rgba(255, 42, 85, 0.45) !important;
-}
