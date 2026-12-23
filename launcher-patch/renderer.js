@@ -866,6 +866,9 @@ window.vickyAPI.onSocialEvent(function(packet) {
     if (activeChatTarget === room) renderChatMessages();
     if (data.from !== me) showToast('Message from ' + getDisplayName(data.from));
     if (data.from !== me) playStudioPingBeep();
+    if (data.from !== me && data.isSnowball) {
+  triggerSnowballImpact();
+}
   }
 });
 
@@ -948,6 +951,11 @@ function switchChatTarget(target) {
 if (pingBtn) {
   pingBtn.classList.toggle('hidden', target === 'GLOBAL');
   pingBtn.style.display = target === 'GLOBAL' ? 'none' : 'inline-block';
+}
+  const snowBtn = document.getElementById('throw-snowball-btn');
+if (snowBtn) {
+  snowBtn.classList.toggle('hidden', target === 'GLOBAL');
+  snowBtn.style.display = target === 'GLOBAL' ? 'none' : 'inline-block';
 }
 
   const removeBtn = document.getElementById('remove-friend-btn');
@@ -1230,141 +1238,316 @@ document.getElementById('pin-desktop-btn').onclick = async function() {
   }
 };
 
-// --- VICKY_CODES WINTER WONDERLAND 2026 PATCH ---
-(function initWinterWonderland() {
+// === VICKY_CODES WINTER FEST 2026 AAA ENGINE ===
+(function initWinterFest2026() {
   const ticker = document.getElementById('ticker-text');
   if (ticker) {
-    ticker.innerHTML = '🎄 <strong style="color:#fcaf17;">MERRY CHRISTMAS 2026 FROM VICKY_CODES!</strong> // WINTER WONDERLAND EDITION // HAPPY HOLIDAYS!';
+    ticker.innerHTML = '🎄 <strong style="color:#fcaf17;">VICKY_CODES WINTER FEST 2026 LIVE!</strong> // PLAY SANTA\'S SLEIGH RUN, CLAIM +150 XP & THROW SNOWBALLS!';
   }
 
-  // 1. Twinkling Fairy Lights along Header Edge
+  // 1. Twinkling Fairy Lights along Header
   if (!document.getElementById('xmas-lights-bar')) {
     const lights = document.createElement('div');
     lights.id = 'xmas-lights-bar';
     lights.className = 'xmas-lights-bar';
-    let bulbsHTML = '';
-    for (let i = 0; i < 28; i++) {
-      bulbsHTML += '<span class="xmas-bulb"></span>';
-    }
-    lights.innerHTML = bulbsHTML;
+    let bulbs = '';
+    for (let i = 0; i < 30; i++) bulbs += '<span class="xmas-bulb"></span>';
+    lights.innerHTML = bulbs;
     document.body.appendChild(lights);
   }
 
-  // 2. Swaying Stockings, Bells & Gifts
-  if (!document.getElementById('xmas-garland-bar')) {
-    const garland = document.createElement('div');
-    garland.id = 'xmas-garland-bar';
-    garland.className = 'xmas-garland';
-    const items = ['🧦', '🔔', '🎁', '🎄', '🧦', '🔔', '🎁', '🧦'];
-    garland.innerHTML = items.map(function(icon) {
-      return '<span class="xmas-sock">' + icon + '</span>';
-    }).join('');
-    document.body.appendChild(garland);
+  // 2. Polyphonic Electric Rhodes Piano ("Jingle Bells" with Warm Chords)
+  function playHolidayPianoChorus() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const C3 = 130.81, F3 = 174.61, G3 = 196.00;
+      const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99;
+
+      // [Freq, StartTime, Duration, Volume]
+      const notes = [
+        // Warm Bass Chords
+        [C3, 0.00, 1.9, 0.045], [C3, 2.08, 1.8, 0.045], [F3, 4.00, 1.8, 0.045], [G3, 6.16, 1.9, 0.045], [C3, 8.20, 1.2, 0.05],
+        // Melody
+        [E5, 0.00, 0.22, 0.06], [E5, 0.26, 0.22, 0.06], [E5, 0.52, 0.45, 0.065],
+        [E5, 1.04, 0.22, 0.06], [E5, 1.30, 0.22, 0.06], [E5, 1.56, 0.45, 0.065],
+        [E5, 2.08, 0.22, 0.06], [G5, 2.34, 0.22, 0.06], [C5, 2.60, 0.30, 0.06], [D5, 2.94, 0.16, 0.055], [E5, 3.14, 0.75, 0.07],
+        [F5, 4.00, 0.22, 0.06], [F5, 4.26, 0.22, 0.06], [F5, 4.52, 0.32, 0.06], [F5, 4.86, 0.16, 0.055],
+        [F5, 5.06, 0.22, 0.06], [E5, 5.32, 0.22, 0.06], [E5, 5.58, 0.22, 0.06], [E5, 5.82, 0.14, 0.055], [E5, 5.98, 0.14, 0.055],
+        [E5, 6.16, 0.22, 0.06], [D5, 6.42, 0.22, 0.06], [D5, 6.68, 0.22, 0.06], [E5, 6.94, 0.22, 0.06], [D5, 7.20, 0.42, 0.06], [G5, 7.68, 0.45, 0.07],
+        [C5, 8.20, 0.90, 0.075]
+      ];
+
+      notes.forEach(function(n) {
+        const start = ctx.currentTime + n[1];
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        overtone.type = 'sine';
+        osc.frequency.setValueAtTime(n[0], start);
+        overtone.frequency.setValueAtTime(n[0] * 2, start);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(n[3], start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0005, start + n[2] + 0.4);
+
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        overtone.start(start);
+        osc.stop(start + n[2] + 0.45);
+        overtone.stop(start + n[2] + 0.45);
+      });
+    } catch (_) {}
   }
 
-  // 3. Peaceful Snowfall (Auto-fades cleanly at 96vh so window never scrolls)
-  setInterval(function() {
-    if (document.hidden) return;
-    const flake = document.createElement('div');
-    flake.className = 'xmas-snowflake';
-    flake.textContent = Math.random() > 0.4 ? '❄' : '•';
-    flake.style.left = (Math.random() * 98) + 'vw';
-    flake.style.fontSize = (11 + Math.random() * 9) + 'px';
-    const duration = 6 + Math.random() * 4;
-    flake.style.animationDuration = duration + 's';
-    document.body.appendChild(flake);
-    setTimeout(function() { flake.remove(); }, duration * 1000);
-  }, 420);
-
-  // 4. Slow, Graceful Santa Sleigh Glide (24s flight every 32 seconds)
-  function launchSantaSleigh() {
-    if (document.hidden) return;
-    const sleigh = document.createElement('div');
-    sleigh.className = 'xmas-sleigh';
-    sleigh.textContent = '✨ 🛷🎅🦌🦌🦌  Merry Christmas!';
-    document.body.appendChild(sleigh);
-    setTimeout(function() { sleigh.remove(); }, 24500);
+  const musicBtn = document.getElementById('xmas-music-btn');
+  if (musicBtn) {
+    musicBtn.onclick = function() {
+      playHolidayPianoChorus();
+      showToast('🎹 Playing Winter Fest Rhodes Piano!');
+    };
   }
 
-  setTimeout(launchSantaSleigh, 3000);
-  setInterval(launchSantaSleigh, 32000);
+  document.addEventListener('click', function firstHolidayChime() {
+    playHolidayPianoChorus();
+    document.removeEventListener('click', firstHolidayChime);
+  }, { once: true });
 
-  // --- 5. SOFT ELECTRIC PIANO "JINGLE BELLS" MELODY (WEB AUDIO API) ---
-let xmasMuted = false;
+  // 3. Daily Holiday Gift Crate (+150 XP & Exclusive Rank)
+  const crateBtn = document.getElementById('claim-xmas-crate-btn');
+  const crateBox = document.getElementById('crate-status-box');
+  function refreshCrateUI() {
+    if (!crateBtn || !crateBox || !appState) return;
+    const today = new Date().toDateString();
+    if (appState.profile.lastXmasGift === today) {
+      crateBtn.textContent = '✅ DAILY GIFT CLAIMED';
+      crateBtn.disabled = true;
+      crateBox.innerHTML = 'Status: <strong style="color:#40c057;">Holiday Crate Opened Today! Come back tomorrow for +150 XP.</strong>';
+    }
+  }
+  setTimeout(refreshCrateUI, 600);
 
-function playJingleBellsPiano() {
-  if (xmasMuted) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
+  if (crateBtn) {
+    crateBtn.onclick = async function() {
+      const today = new Date().toDateString();
+      if (appState.profile.lastXmasGift === today) return;
+      appState.profile.lastXmasGift = today;
+      appState.profile.xp = (appState.profile.xp || 0) + 150;
+      appState.profile.tag = '🎅 Santa\'s Systems Coder';
+      await window.vickyAPI.saveState(appState);
+      renderProfile();
+      refreshCrateUI();
+      playHolidayPianoChorus();
+      showToast('🎁 UNLOCKED +150 HOLIDAY XP & SANTA\'S CODER TITLE!');
+    };
+  }
 
-    // Note frequencies (Hz) for warm music-box / Rhodes piano tone
-    const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33, F5 = 698.46;
-
-    // [Frequency, StartTime (sec), Duration (sec)]
-    const melody = [
-      [E5, 0.00, 0.22], [E5, 0.26, 0.22], [E5, 0.52, 0.45],
-      [E5, 1.04, 0.22], [E5, 1.30, 0.22], [E5, 1.56, 0.45],
-      [E5, 2.08, 0.22], [G5, 2.34, 0.22], [C5, 2.60, 0.30], [D5, 2.94, 0.16], [E5, 3.14, 0.75],
-      [F5, 4.00, 0.22], [F5, 4.26, 0.22], [F5, 4.52, 0.32], [F5, 4.86, 0.16],
-      [F5, 5.06, 0.22], [E5, 5.32, 0.22], [E5, 5.58, 0.22], [E5, 5.82, 0.14], [E5, 5.98, 0.14],
-      [E5, 6.16, 0.22], [D5, 6.42, 0.22], [D5, 6.68, 0.22], [E5, 6.94, 0.22], [D5, 7.20, 0.42], [G5, 7.68, 0.55]
-    ];
-
-    melody.forEach(function(note) {
-      const freq = note[0];
-      const start = ctx.currentTime + note[1];
-      const dur = note[2];
-
-      // Main warm piano tone + soft octave shimmer
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc1.type = 'triangle';
-      osc2.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, start);
-      osc2.frequency.setValueAtTime(freq * 2, start); // Soft music-box overtone
-
-      // Gentle piano key attack and smooth decay
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.065, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, start + dur + 0.35);
-
-      osc1.connect(gain);
-      osc2.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc1.start(start);
-      osc2.start(start);
-      osc1.stop(start + dur + 0.4);
-      osc2.stop(start + dur + 0.4);
-    });
-  } catch (_) {}
-}
-
-// Add a compact "🔔 JINGLE" replay/mute toggle button in the top ticker
-const tickerBar = document.getElementById('studio-ticker');
-if (tickerBar && !document.getElementById('xmas-music-btn')) {
-  const musicBtn = document.createElement('button');
-  musicBtn.id = 'xmas-music-btn';
-  musicBtn.className = 'mini-btn gold';
-  musicBtn.style.cssText = 'padding: 2px 8px; font-size: 9px; margin-left: 8px;';
-  musicBtn.textContent = '🔔 PLAY JINGLE';
-  musicBtn.onclick = function() {
-    playJingleBellsPiano();
-    showToast('🎹 Playing Jingle Bells (Holiday Chime)');
+  // 4. Interactive Snowball Fight in Social Club
+  window.triggerSnowballImpact = function() {
+    document.body.classList.add('shake-hit');
+    setTimeout(function() { document.body.classList.remove('shake-hit'); }, 400);
+    for (let i = 0; i < 4; i++) {
+      const splat = document.createElement('div');
+      splat.className = 'snowball-splat';
+      splat.style.left = (15 + Math.random() * 65) + 'vw';
+      splat.style.top = (15 + Math.random() * 60) + 'vh';
+      document.body.appendChild(splat);
+      setTimeout(function() { splat.remove(); }, 2600);
+    }
   };
-  tickerBar.appendChild(musicBtn);
+
+  const snowBtn = document.getElementById('throw-snowball-btn');
+  if (snowBtn) {
+    snowBtn.onclick = function() {
+      if (activeChatTarget === 'GLOBAL') return;
+      const me = sessionHandle || appState.profile.username;
+      const msgObj = {
+        msgId: me + '_snow_' + Date.now(),
+        room: 'DM',
+        isSnowball: true,
+        from: me,
+        to: activeChatTarget,
+        text: '❄️ SNOWBALL HIT! ' + me + ' pelted ' + activeChatTarget + ' with an icy snowball!',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      if (!chatHistory[activeChatTarget]) chatHistory[activeChatTarget] = [];
+      chatHistory[activeChatTarget].push(msgObj);
+      renderChatMessages();
+      window.vickyAPI.socialSendChat(msgObj);
+      showToast('❄️ Threw a snowball at ' + activeChatTarget + '!');
+    };
+  }
+
+  // 5. Playable Arcade Mini-Game: "SANTA'S SLEIGH RUN"
+  const gameCanvas = document.getElementById('sleigh-game-canvas');
+  const startGameBtn = document.getElementById('start-sleigh-game-btn');
+  if (gameCanvas && startGameBtn) {
+    const gctx = gameCanvas.getContext('2d');
+    let running = false;
+    let sleighY = 110, velY = 0, score = 0, best = 0;
+    let obstacles = [], gifts = [];
+
+    function flap() {
+      if (!running) return;
+      velY = -4.6;
+    }
+
+    gameCanvas.onclick = flap;
+    document.addEventListener('keydown', function(e) {
+      if (e.code === 'Space' && document.getElementById('page-winterfest').classList.contains('active')) {
+        e.preventDefault();
+        flap();
+      }
+    });
+
+    startGameBtn.onclick = function() {
+      sleighY = 110; velY = 0; score = 0;
+      obstacles = [{ x: 540, y: 50 + Math.random() * 130 }];
+      gifts = [{ x: 400, y: 40 + Math.random() * 140 }];
+      running = true;
+      startGameBtn.textContent = '↻ RESTART RUN';
+      loopGame();
+    };
+
+    function loopGame() {
+      if (!running) return;
+      gctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+
+      // Physics
+      velY += 0.24;
+      sleighY += velY;
+      if (sleighY < 10) sleighY = 10;
+      if (sleighY > gameCanvas.height - 24) { running = false; }
+
+      // Draw Santa Sleigh
+      gctx.fillStyle = '#fcaf17';
+      gctx.font = 'bold 20px Segoe UI';
+      gctx.fillText('🛷🎅', 45, sleighY + 16);
+
+      // Move & Draw Gifts
+      gifts.forEach(function(g) {
+        g.x -= 3.2;
+        gctx.fillText('🎁', g.x, g.y);
+        if (Math.abs(g.x - 55) < 26 && Math.abs(g.y - (sleighY + 10)) < 24) {
+          score += 10;
+          g.x = 560 + Math.random() * 140;
+          g.y = 30 + Math.random() * 160;
+        }
+        if (g.x < -30) { g.x = 560; g.y = 30 + Math.random() * 160; }
+      });
+
+      // Move & Draw Storm Clouds
+      obstacles.forEach(function(o) {
+        o.x -= 3.8;
+        gctx.fillText('⛈', o.x, o.y);
+        if (Math.abs(o.x - 55) < 22 && Math.abs(o.y - (sleighY + 10)) < 20) {
+          running = false;
+        }
+        if (o.x < -30) { o.x = 550; o.y = 30 + Math.random() * 160; }
+      });
+
+      if (score > best) best = score;
+      document.getElementById('sleigh-live-score').textContent = 'SCORE: ' + score;
+      document.getElementById('sleigh-best-score').textContent = 'BEST: ' + best;
+
+      if (!running) {
+        gctx.fillStyle = '#ff3b5c';
+        gctx.font = '900 22px Segoe UI';
+        gctx.fillText('SLEIGH CRASHED! FINAL SCORE: ' + score, 95, 120);
+        return;
+      }
+      requestAnimationFrame(loopGame);
+    }
+  }
+
+  // 6. Clean Vector Canvas Overlay (Swaying Stockings, Soft Snow & Graceful 28s Sleigh)
+  if (!document.getElementById('xmas-vector-canvas')) {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'xmas-vector-canvas';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight - 48;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const flakes = [];
+    for (let i = 0; i < 42; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 2.2,
+        vy: 0.5 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.4
+      });
+    }
+
+    function drawStocking(x, y, angle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = '#d92638';
+      ctx.beginPath();
+      ctx.roundRect(-7, 8, 14, 24, 4);
+      ctx.roundRect(-7, 24, 22, 11, 5);
+      ctx.fill();
+      ctx.fillStyle = '#f8f9fa';
+      ctx.beginPath();
+      ctx.roundRect(-9, 6, 18, 7, 3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let sleighX = -240;
+    let t = 0;
+    function renderOverlay() {
+      if (!document.hidden) {
+        t += 0.018;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Garland String & 6 Stockings
+const startX = 310, endX = canvas.width - 40;
+if (endX > startX + 120) {
+ctx.strokeStyle = 'rgba(252, 175, 23, 0.35)';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(startX, 24);
+ctx.quadraticCurveTo((startX + endX) / 2, 38, endX, 24);
+ctx.stroke();
+for (let s = 0; s < 6; s++) {
+const ratio = (s + 0.5) / 6;
+const sx = startX + (endX - startX) * ratio;
+const sy = 27 + Math.sin(ratio * Math.PI) * 7;
+drawStocking(sx, sy, Math.sin(t * 2 + s) * 0.11);
 }
-
-// Play once automatically on launch (or on first click if Chromium autoplay policy waits for interaction)
-setTimeout(playJingleBellsPiano, 1200);
-document.addEventListener('click', function firstClickChime() {
-  playJingleBellsPiano();
-  document.removeEventListener('click', firstClickChime);
-}, { once: true });
-
+}
+// Gentle Snowfall
+ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+for (let i = 0; i < flakes.length; i++) {
+const f = flakes[i];
+f.y += f.vy;
+f.x += f.vx + Math.sin(t + i) * 0.2;
+if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+ctx.beginPath();
+ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+ctx.fill();
+}
+// Slow, Graceful Santa Sleigh Glide (~28 seconds across screen)
+sleighX += 0.85;
+if (sleighX > canvas.width + 140) sleighX = -240;
+ctx.font = '20px Segoe UI';
+ctx.fillText('✨🛷🎅🦌🦌', sleighX, 78 + Math.sin(t * 2) * 5);
+}
+requestAnimationFrame(renderOverlay);
+}
+renderOverlay();
+}
 })();
 
 
