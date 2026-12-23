@@ -814,44 +814,6 @@
     window.addEventListener('DOMContentLoaded', renderPortal);
 
     (function() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('launcher_auth') !== '1') return;
-
-  // Create Rockstar-style Launcher Authorization Bar on your website
-  const bar = document.createElement('div');
-  bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#090b10;border-bottom:2px solid #00d2ff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,sans-serif;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.85);';
-  bar.innerHTML = `
-    <div>
-      <strong style="color:#fcaf17;letter-spacing:1px;">VICKY_CODES DESKTOP LAUNCHER // LINK REQUEST</strong>
-      <div style="font-size:12px;color:#8e98ad;">Log in below or enter a handle to authorize your PC Launcher.</div>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;">
-      <input id="vc-quick-handle" type="text" placeholder="Operative Handle (e.g. Vicky_Codes)" style="background:#141822;border:1px solid #00d2ff;color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;">
-      <button id="vc-auth-send" style="background:#fcaf17;color:#000;border:none;padding:9px 18px;font-weight:900;border-radius:4px;cursor:pointer;">AUTHORIZE LAUNCHER</button>
-    </div>
-  `;
-  document.body.prepend(bar);
-
-  // Pre-fill if user already has an active session in localStorage on your website
-  const savedUser = localStorage.getItem('vc_operative_handle') || localStorage.getItem('username') || '';
-  if (savedUser) document.getElementById('vc-quick-handle').value = savedUser;
-
-  document.getElementById('vc-auth-send').onclick = function() {
-    const inputVal = document.getElementById('vc-quick-handle').value.trim();
-    const handle = inputVal || savedUser || 'Operative_' + Math.floor(100 + Math.random() * 900);
-    localStorage.setItem('vc_operative_handle', handle);
-
-    const payload = encodeURIComponent(JSON.stringify({
-      username: handle,
-      xp: parseInt(localStorage.getItem('vc_xp') || '120', 10),
-      role: localStorage.getItem('vc_role') || 'FUO Operative'
-    }));
-
-    // Redirect to custom protocol URL that Electron intercepts cleanly
-    window.location.href = 'vickycodes-auth://callback?data=' + payload;
-  };
-})();
-    (function() {
   // 1. Add Desktop Sync Token Importer inside your Operative Access Portal
   const portalSection = document.querySelector('#user-portal, .portal-card, main');
   if (portalSection) {
@@ -921,6 +883,7 @@
     window.location.href = 'vickycodes-auth://callback?data=' + payload;
   };
 })();
+  
   </script>
 </body>
 </html>
